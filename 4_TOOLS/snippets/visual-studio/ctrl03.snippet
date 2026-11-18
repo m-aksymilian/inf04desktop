@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>CTRL-03 CheckBox: Checked + CheckedChanged event</Title>
+      <Shortcut>ctrl03</Shortcut>
+      <Description>CheckBox: Checked + CheckedChanged event | needs: CheckBox checkBoxZgoda, Button buttonDalej (01_controls.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void checkBoxZgoda_CheckedChanged(object sender, EventArgs e)
+{
+    buttonDalej.Enabled = checkBoxZgoda.Checked;   // designer: checkBoxZgoda.Checked = true -> checked at start
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

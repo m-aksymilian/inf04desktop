@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-08 random integer in a range, dice 1-6, random element of a list</Title>
+      <Shortcut>str08</Shortcut>
+      <Description>random integer in a range, dice 1-6, random element of a list | needs: STR-06 (Random field) (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static int LosujZakres(int min, int max)
+{
+    return losowanie.Next(min, max + 1);   // Next(min, maxExclusive) -> +1 to include max
+}
+
+public static string LosowyElement(List<string> lista)
+{
+    return lista[losowanie.Next(lista.Count)];
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

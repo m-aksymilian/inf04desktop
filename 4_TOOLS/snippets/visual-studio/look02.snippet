@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>LOOK-02 hex colour from the sheet (#61D918)</Title>
+      <Shortcut>look02</Shortcut>
+      <Description>hex colour from the sheet (#61D918) | needs: - (06_images_look.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private Color KolorHex(string hex)
+{
+    return ColorTranslator.FromHtml(hex);       // "#61D918"
+    // designer writes it as Color.FromArgb(97, 217, 24) - type 97; 217; 24 in the BackColor box
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

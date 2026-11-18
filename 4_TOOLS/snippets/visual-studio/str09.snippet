@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-09 shuffle a list (Fisher-Yates)</Title>
+      <Shortcut>str09</Shortcut>
+      <Description>shuffle a list (Fisher-Yates) | needs: STR-06 (Random field) (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static void Tasuj<T>(List<T> lista)
+{
+    for (int i = lista.Count - 1; i > 0; i--)
+    {
+        int j = losowanie.Next(i + 1);
+        (lista[i], lista[j]) = (lista[j], lista[i]);
+    }
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

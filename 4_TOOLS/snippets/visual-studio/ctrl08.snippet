@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>CTRL-08 ListBox: add, remove selected, count</Title>
+      <Shortcut>ctrl08</Shortcut>
+      <Description>ListBox: add, remove selected, count | needs: ListBox listBoxZadania, TextBox textBoxZadanie (01_controls.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonDodajZadanie_Click(object sender, EventArgs e)
+{
+    if (textBoxZadanie.Text.Trim() != "")
+    {
+        listBoxZadania.Items.Add(textBoxZadanie.Text.Trim());
+        textBoxZadanie.Clear();
+    }
+}
+
+private void buttonUsunZadanie_Click(object sender, EventArgs e)
+{
+    if (listBoxZadania.SelectedIndex >= 0)
+    {
+        listBoxZadania.Items.RemoveAt(listBoxZadania.SelectedIndex);
+    }
+    labelLiczbaZadan.Text = "Zadań: " + listBoxZadania.Items.Count;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

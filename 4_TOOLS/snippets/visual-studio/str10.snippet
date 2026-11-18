@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-10 n different random numbers (lotto 6 of 49)</Title>
+      <Shortcut>str10</Shortcut>
+      <Description>n different random numbers (lotto 6 of 49) | needs: STR-06 (Random field) (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static List<int> Lotto(int ile, int max)
+{
+    List<int> wylosowane = new List<int>();
+    while (wylosowane.Count < ile)
+    {
+        int liczba = losowanie.Next(1, max + 1);
+        if (!wylosowane.Contains(liczba))
+        {
+            wylosowane.Add(liczba);
+        }
+    }
+    wylosowane.Sort();
+    return wylosowane;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

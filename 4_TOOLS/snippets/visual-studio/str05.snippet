@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-05 capitalize first letter, every word, trim extra spaces</Title>
+      <Shortcut>str05</Shortcut>
+      <Description>capitalize first letter, every word, trim extra spaces | needs: - (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static string WielkaPierwsza(string tekst)
+{
+    tekst = tekst.Trim();
+    if (tekst == "")
+    {
+        return "";
+    }
+    return char.ToUpper(tekst[0]) + tekst.Substring(1).ToLower();
+}
+
+public static string KazdeSlowoWielka(string tekst)
+{
+    string[] slowa = tekst.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    for (int i = 0; i < slowa.Length; i++)
+    {
+        slowa[i] = WielkaPierwsza(slowa[i]);
+    }
+    return string.Join(" ", slowa);
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

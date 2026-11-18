@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Toolbox self-test (NOT exam code): opens every ready app, clicks through the key's checks,
+       captures MessageBoxes and saves screenshots to 9_SELF_TESTS/screenshots. Run: dotnet run (in this folder)
+       No NuGet packages -> works offline. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\1_READY_APPS\01_dodaj_pracownika_2023_01\DodajPracownika\DodajPracownika.csproj" />
+    <ProjectReference Include="..\..\1_READY_APPS\02_nadaj_przesylke_2023_06\NadajPrzesylke\NadajPrzesylke.csproj" />
+    <ProjectReference Include="..\..\1_READY_APPS\03_paszport_2024_01\Paszport\Paszport.csproj" />
+    <ProjectReference Include="..\..\1_READY_APPS\04_moje_dzwieki_2024_06\MojeDzwieki\MojeDzwieki.csproj" />
+    <ProjectReference Include="..\..\1_READY_APPS\05_wzornik_rgb_2025_06\WzornikRGB\WzornikRGB.csproj" />
+    <ProjectReference Include="..\..\1_READY_APPS\06_szyfrowanie_2025_06\Szyfrowanie\Szyfrowanie.csproj" />
+    <ProjectReference Include="..\..\2_BUILDING_BLOCKS\BlocksDemo\BlocksDemo.csproj" />
+  </ItemGroup>
+
+</Project>

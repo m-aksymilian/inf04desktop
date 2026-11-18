@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>VAL-04 integer from a TextBox: int.TryParse, default value, range</Title>
+      <Shortcut>val04</Shortcut>
+      <Description>integer from a TextBox: int.TryParse, default value, range | needs: TextBox textBoxLiczba (03_messages_validation.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private int PobierzLiczbe(string tekst, int domyslna)
+{
+    if (int.TryParse(tekst.Trim(), out int liczba))
+    {
+        return liczba;
+    }
+    return domyslna;   // 25.06: "nie wpisano wartości liczbowej całkowitej -> klucz 0"
+}
+
+private void buttonSprawdzLiczbe_Click(object sender, EventArgs e)
+{
+    int ile = PobierzLiczbe(textBoxLiczba.Text, 0);
+    if (ile < 1 || ile > 20)
+    {
+        MessageBox.Show("Podaj liczbę od 1 do 20");
+        return;
+    }
+    MessageBox.Show("Liczba: " + ile);
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

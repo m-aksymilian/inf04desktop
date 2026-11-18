@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-01 Caesar cipher: a-z shifted by key (negative / &gt; 26 OK), other chars kept (25.06)</Title>
+      <Shortcut>str01</Shortcut>
+      <Description>Caesar cipher: a-z shifted by key (negative / &gt; 26 OK), other chars kept (25.06) | needs: - (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static string Szyfruj(string tekst, int klucz)
+{
+    int przesuniecie = ((klucz % 26) + 26) % 26;   // -3 -> 23, 29 -> 3
+    string wynik = "";
+    foreach (char znak in tekst)
+    {
+        if (znak >= 'a' && znak <= 'z')
+        {
+            wynik += (char)('a' + (znak - 'a' + przesuniecie) % 26);
+        }
+        else if (znak >= 'A' && znak <= 'Z')
+        {
+            wynik += (char)('A' + (znak - 'A' + przesuniecie) % 26);   // delete if only a-z is required
+        }
+        else
+        {
+            wynik += znak;
+        }
+    }
+    return wynik;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

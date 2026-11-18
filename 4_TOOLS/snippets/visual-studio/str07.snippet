@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-07 password generator: lower-case + optional upper / digit / special (23.01)</Title>
+      <Shortcut>str07</Shortcut>
+      <Description>password generator: lower-case + optional upper / digit / special (23.01) | needs: STR-06 (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static string GenerujHaslo(int dlugosc, bool wielkie, bool cyfry, bool specjalne)
+{
+    string male = "abcdefghijklmnopqrstuvwxyz";
+    char[] haslo = new char[dlugosc];
+    for (int i = 0; i < dlugosc; i++)
+    {
+        haslo[i] = LosowyZnak(male);
+    }
+    // fixed positions are allowed by the sheet; random free positions would also be fine
+    if (cyfry && dlugosc > 0)
+    {
+        haslo[0] = LosowyZnak("0123456789");
+    }
+    if (specjalne && dlugosc > 1)
+    {
+        haslo[1] = LosowyZnak("!@#$%^&*()_+-=");
+    }
+    if (wielkie && dlugosc > 2)
+    {
+        haslo[2] = LosowyZnak("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    }
+    return new string(haslo);
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

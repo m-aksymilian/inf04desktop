@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>EVT-06 Timer: clock / countdown every second</Title>
+      <Shortcut>evt06</Shortcut>
+      <Description>Timer: clock / countdown every second | needs: Timer timerZegar (Toolbox -&gt; Components -&gt; Timer) (02_events.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private int pozostalo = 10;
+
+private void buttonStartOdliczania_Click(object sender, EventArgs e)
+{
+    pozostalo = 10;
+    timerZegar.Interval = 1000;   // ms
+    timerZegar.Start();
+}
+
+private void timerZegar_Tick(object sender, EventArgs e)
+{
+    pozostalo--;
+    labelOdliczanie.Text = pozostalo + " s";
+    if (pozostalo <= 0)
+    {
+        timerZegar.Stop();
+        labelOdliczanie.Text = "Koniec!";
+    }
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

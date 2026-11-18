@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>EVT-02 Leave: field lost focus (24.01: load images after typing the number)</Title>
+      <Shortcut>evt02</Shortcut>
+      <Description>Leave: field lost focus (24.01: load images after typing the number) | needs: TextBox textBoxNumer (event Leave) (02_events.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void textBoxNumer_Leave(object sender, EventArgs e)
+{
+    labelNumer.Text = "Opuszczono pole, numer = " + textBoxNumer.Text;
+    // Enter = the opposite (field got focus). Validating can cancel leaving: e.Cancel = true;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

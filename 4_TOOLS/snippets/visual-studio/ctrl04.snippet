@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>CTRL-04 RadioButtons in a GroupBox: which one is checked</Title>
+      <Shortcut>ctrl04</Shortcut>
+      <Description>RadioButtons in a GroupBox: which one is checked | needs: GroupBox groupBoxKolor with RadioButtons (01_controls.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private string WybranyKolor()
+{
+    // version 1 - explicit if/else (the key wants "pobrano stan przycisków radio i instrukcja warunkowa")
+    if (radioButtonZielone.Checked)
+    {
+        return "zielone";
+    }
+    else if (radioButtonPiwne.Checked)
+    {
+        return "piwne";
+    }
+    return "niebieskie";
+
+    // version 2 - any number of radios: the Text of the checked one
+    // return groupBoxKolor.Controls.OfType<RadioButton>().First(r => r.Checked).Text;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

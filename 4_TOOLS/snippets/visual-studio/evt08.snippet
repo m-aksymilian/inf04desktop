@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>EVT-08 click on a PictureBox / Label (e.g. lock a die) + Enter = default button</Title>
+      <Shortcut>evt08</Shortcut>
+      <Description>click on a PictureBox / Label (e.g. lock a die) + Enter = default button | needs: PictureBox pictureBoxKosc (02_events.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private bool zablokowana = false;
+
+private void pictureBoxKosc_Click(object sender, EventArgs e)
+{
+    zablokowana = !zablokowana;
+    pictureBoxKosc.BackColor = zablokowana ? Color.Gray : Color.Transparent;
+    // Enter presses a button: form Properties -> AcceptButton = buttonOK (Esc: CancelButton)
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

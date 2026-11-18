@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>VAL-07 password strength: length, upper, lower, digit, special</Title>
+      <Shortcut>val07</Shortcut>
+      <Description>password strength: length, upper, lower, digit, special | needs: - (03_messages_validation.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private string SilaHasla(string haslo)
+{
+    int punkty = 0;
+    if (haslo.Length >= 8)
+    {
+        punkty++;
+    }
+    if (haslo.Any(char.IsUpper))
+    {
+        punkty++;
+    }
+    if (haslo.Any(char.IsLower))
+    {
+        punkty++;
+    }
+    if (haslo.Any(char.IsDigit))
+    {
+        punkty++;
+    }
+    if (haslo.Any(znak => !char.IsLetterOrDigit(znak)))
+    {
+        punkty++;
+    }
+
+    if (punkty <= 2)
+    {
+        return "słabe";
+    }
+    if (punkty <= 4)
+    {
+        return "średnie";
+    }
+    return "silne";
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

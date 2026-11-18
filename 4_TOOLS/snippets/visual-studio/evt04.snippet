@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>EVT-04 TextChanged: react while typing (live preview / counter)</Title>
+      <Shortcut>evt04</Shortcut>
+      <Description>TextChanged: react while typing (live preview / counter) | needs: TextBox textBoxNapis (02_events.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void textBoxNapis_TextChanged(object sender, EventArgs e)
+{
+    labelPodglad.Text = textBoxNapis.Text.ToUpper() + $"  ({textBoxNapis.Text.Length} znaków)";
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

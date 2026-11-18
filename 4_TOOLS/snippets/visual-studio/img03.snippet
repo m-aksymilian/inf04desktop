@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>IMG-03 PictureBox sizing: same height for several images, keep proportions</Title>
+      <Shortcut>img03</Shortcut>
+      <Description>PictureBox sizing: same height for several images, keep proportions | needs: PictureBox (06_images_look.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void UstawRozmiarObrazu(PictureBox obraz)
+{
+    obraz.SizeMode = PictureBoxSizeMode.Zoom;   // Zoom = fit + keep ratio, StretchImage = fill, Normal = 1:1
+    obraz.Height = 180;                         // "obrazy mają tę samą wysokość" -> same Height for all
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

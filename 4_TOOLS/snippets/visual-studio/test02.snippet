@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>TEST-02 other asserts: IsTrue / IsFalse / IsNull / AreNotEqual / ThrowsException</Title>
+      <Shortcut>test02</Shortcut>
+      <Description>other asserts: IsTrue / IsFalse / IsNull / AreNotEqual / ThrowsException | needs: MSTest project (08_unit_tests.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[[TestClass]
+public class InneAsercjeTests
+{
+    [TestMethod]
+    public void CzyPalindrom_Kajak_ZwracaPrawde()
+    {
+        Assert.IsTrue(Demo04Strings.CzyPalindrom("Kajak"));
+        Assert.IsFalse(Demo04Strings.CzyPalindrom("React"));
+    }
+
+    [TestMethod]
+    public void Lotto_SzescLiczb_BezPowtorzen()
+    {
+        List<int> liczby = Demo04Strings.Lotto(6, 49);
+        Assert.AreEqual(6, liczby.Distinct().Count());
+        Assert.IsTrue(liczby.All(l => l >= 1 && l <= 49));
+    }
+
+    [TestMethod]
+    public void WielkaPierwsza_PustyTekst_ZwracaPusty()
+    {
+        Assert.AreEqual("", Demo04Strings.WielkaPierwsza("   "));
+        Assert.AreNotEqual("ala", Demo04Strings.WielkaPierwsza("ala"));
+    }
+
+    [TestMethod]
+    public void Podziel_Null_RzucaWyjatek()
+    {
+        Assert.ThrowsException<NullReferenceException>(() => Demo04Strings.Podziel(null));
+    }
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

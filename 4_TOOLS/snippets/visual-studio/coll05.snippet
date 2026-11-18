@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>COLL-05 show a list in a ListBox (objects -&gt; ToString) and react to selection</Title>
+      <Shortcut>coll05</Shortcut>
+      <Description>show a list in a ListBox (objects -&gt; ToString) and react to selection | needs: ListBox listBoxOsoby (07_collections_classes.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void WypelnijListe(List<Osoba> osoby)
+{
+    listBoxOsoby.Items.Clear();
+    foreach (Osoba o in osoby)
+    {
+        listBoxOsoby.Items.Add(o.Imie + " " + o.Nazwisko);
+    }
+}
+
+private void listBoxOsoby_SelectedIndexChanged(object sender, EventArgs e)
+{
+    if (listBoxOsoby.SelectedIndex >= 0)
+    {
+        labelWybrana.Text = "Wybrano nr " + (listBoxOsoby.SelectedIndex + 1);
+    }
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

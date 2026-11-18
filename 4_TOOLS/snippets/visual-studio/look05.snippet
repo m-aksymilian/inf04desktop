@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>LOOK-05 rounded solid border around a Label / Panel (event Paint)</Title>
+      <Shortcut>look05</Shortcut>
+      <Description>rounded solid border around a Label / Panel (event Paint) | needs: Label labelRamka (event Paint) (06_images_look.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void labelRamka_Paint(object sender, PaintEventArgs e)
+{
+    Control kontrolka = (Control)sender;
+    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+    Rectangle ramka = new Rectangle(1, 1, kontrolka.Width - 3, kontrolka.Height - 3);
+    int promien = 12;
+    using GraphicsPath sciezka = new GraphicsPath();
+    sciezka.AddArc(ramka.X, ramka.Y, promien, promien, 180, 90);
+    sciezka.AddArc(ramka.Right - promien, ramka.Y, promien, promien, 270, 90);
+    sciezka.AddArc(ramka.Right - promien, ramka.Bottom - promien, promien, promien, 0, 90);
+    sciezka.AddArc(ramka.X, ramka.Bottom - promien, promien, promien, 90, 90);
+    sciezka.CloseFigure();
+    using Pen pioro = new Pen(Color.AntiqueWhite, 2);
+    e.Graphics.DrawPath(pioro, sciezka);
+    // a plain (square) border needs no code: BorderStyle = FixedSingle
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

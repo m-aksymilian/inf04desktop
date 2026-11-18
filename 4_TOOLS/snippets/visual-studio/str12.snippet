@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-12 split a line into parts / join parts (CSV "a;b;c")</Title>
+      <Shortcut>str12</Shortcut>
+      <Description>split a line into parts / join parts (CSV "a;b;c") | needs: - (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static string[] Podziel(string linia)
+{
+    return linia.Split(';');               // parts[0], parts[1]... ; int.Parse(parts[2]) for numbers
+}
+
+public static string Polacz(string[] czesci)
+{
+    return string.Join(", ", czesci);
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>IMG-01 image from the app RESOURCES ("pliki obrazów zapisane w zasobach")</Title>
+      <Shortcut>img01</Shortcut>
+      <Description>image from the app RESOURCES ("pliki obrazów zapisane w zasobach") | needs: Properties.Resources.&lt;name&gt; (06_images_look.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void PokazZZasobow()
+{
+    // 1) Project -> Properties -> Resources -> Add Resource -> Add Existing File... (pocztowka.png)
+    // 2) use the file name without extension:
+    //      pictureBoxPrzesylka.Image = Properties.Resources.pocztowka;
+    // 3) start image in the designer: PictureBox -> Image -> "Project resource file" -> pick it
+    // (this demo project has no resources, so it loads the same picture from a file instead)
+    pictureBoxObraz.Image = Image.FromFile(Path.Combine(Application.StartupPath, "dane", "list.png"));
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

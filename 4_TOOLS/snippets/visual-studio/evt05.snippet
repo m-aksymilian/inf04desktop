@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>EVT-05 KeyPress: allow only digits (and Backspace) in a TextBox</Title>
+      <Shortcut>evt05</Shortcut>
+      <Description>KeyPress: allow only digits (and Backspace) in a TextBox | needs: TextBox textBoxKod (event KeyPress) (02_events.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void textBoxKod_KeyPress(object sender, KeyPressEventArgs e)
+{
+    if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)
+    {
+        e.Handled = true;   // the key is ignored
+    }
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

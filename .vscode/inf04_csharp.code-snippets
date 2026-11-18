@@ -1,0 +1,1636 @@
+{
+  "CTRL-01 TextBox: read (Trim), write, clear, focus": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl01",
+      "CTRL-01"
+    ],
+    "description": "TextBox: read (Trim), write, clear, focus | needs: TextBox textBoxImie, Label labelPowitanie, Button (01_controls.cs)",
+    "body": [
+      "private void buttonPowitaj_Click(object sender, EventArgs e)",
+      "{",
+      "    string imie = textBoxImie.Text.Trim();",
+      "    labelPowitanie.Text = \"Witaj, \" + imie + \"!\";",
+      "    textBoxImie.Clear();",
+      "    textBoxImie.Focus();",
+      "}"
+    ]
+  },
+  "CTRL-02 Label: several lines of text (Environment.NewLine / $\"...\")": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl02",
+      "CTRL-02"
+    ],
+    "description": "Label: several lines of text (Environment.NewLine / $\"...\") | needs: Label labelOpis (01_controls.cs)",
+    "body": [
+      "private void PokazOpis(string imie, int wiek)",
+      "{",
+      "    labelOpis.Text = \\$\"Imię: {imie}\" + Environment.NewLine + \\$\"Wiek: {wiek} lat\";",
+      "}"
+    ]
+  },
+  "CTRL-03 CheckBox: Checked + CheckedChanged event": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl03",
+      "CTRL-03"
+    ],
+    "description": "CheckBox: Checked + CheckedChanged event | needs: CheckBox checkBoxZgoda, Button buttonDalej (01_controls.cs)",
+    "body": [
+      "private void checkBoxZgoda_CheckedChanged(object sender, EventArgs e)",
+      "{",
+      "    buttonDalej.Enabled = checkBoxZgoda.Checked;   // designer: checkBoxZgoda.Checked = true -> checked at start",
+      "}"
+    ]
+  },
+  "CTRL-04 RadioButtons in a GroupBox: which one is checked": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl04",
+      "CTRL-04"
+    ],
+    "description": "RadioButtons in a GroupBox: which one is checked | needs: GroupBox groupBoxKolor with RadioButtons (01_controls.cs)",
+    "body": [
+      "private string WybranyKolor()",
+      "{",
+      "    // version 1 - explicit if/else (the key wants \"pobrano stan przycisków radio i instrukcja warunkowa\")",
+      "    if (radioButtonZielone.Checked)",
+      "    {",
+      "        return \"zielone\";",
+      "    }",
+      "    else if (radioButtonPiwne.Checked)",
+      "    {",
+      "        return \"piwne\";",
+      "    }",
+      "    return \"niebieskie\";",
+      "",
+      "    // version 2 - any number of radios: the Text of the checked one",
+      "    // return groupBoxKolor.Controls.OfType<RadioButton>().First(r => r.Checked).Text;",
+      "}"
+    ]
+  },
+  "CTRL-05 ComboBox: items, selected item / index, list-only": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl05",
+      "CTRL-05"
+    ],
+    "description": "ComboBox: items, selected item / index, list-only | needs: ComboBox comboBoxStanowisko (01_controls.cs)",
+    "body": [
+      "private void UstawStanowiska()",
+      "{",
+      "    // designer: Items (Collection...) - one item per line; DropDownStyle = DropDownList (no typing)",
+      "    comboBoxStanowisko.Items.Clear();",
+      "    comboBoxStanowisko.Items.AddRange(new object[] { \"Kierownik\", \"Starszy programista\", \"Młodszy programista\", \"Tester\" });",
+      "    comboBoxStanowisko.SelectedIndex = 0;                 // -1 = nothing selected",
+      "}",
+      "",
+      "private void comboBoxStanowisko_SelectedIndexChanged(object sender, EventArgs e)",
+      "{",
+      "    string wybrane = comboBoxStanowisko.Text;             // or SelectedItem?.ToString()",
+      "    int indeks = comboBoxStanowisko.SelectedIndex;",
+      "    labelStanowisko.Text = \\$\"{indeks}: {wybrane}\";",
+      "}"
+    ]
+  },
+  "CTRL-06 TrackBar (slider): range, value -> label": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl06",
+      "CTRL-06"
+    ],
+    "description": "TrackBar (slider): range, value -> label | needs: TrackBar trackBarWartosc, Label labelWartosc (01_controls.cs)",
+    "body": [
+      "private void trackBarWartosc_ValueChanged(object sender, EventArgs e)",
+      "{",
+      "    // designer: Minimum = 0, Maximum = 255, Value = 255, TickFrequency = 15",
+      "    labelWartosc.Text = trackBarWartosc.Value.ToString();",
+      "}"
+    ]
+  },
+  "CTRL-07 NumericUpDown: number without parsing (Value is decimal)": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl07",
+      "CTRL-07"
+    ],
+    "description": "NumericUpDown: number without parsing (Value is decimal) | needs: NumericUpDown numericUpDownIlosc (01_controls.cs)",
+    "body": [
+      "private void numericUpDownIlosc_ValueChanged(object sender, EventArgs e)",
+      "{",
+      "    int ilosc = (int)numericUpDownIlosc.Value;            // designer: Minimum, Maximum, DecimalPlaces",
+      "    labelIlosc.Text = \\$\"Razem: {ilosc * 2.5:F2} zł\";",
+      "}"
+    ]
+  },
+  "CTRL-08 ListBox: add, remove selected, count": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl08",
+      "CTRL-08"
+    ],
+    "description": "ListBox: add, remove selected, count | needs: ListBox listBoxZadania, TextBox textBoxZadanie (01_controls.cs)",
+    "body": [
+      "private void buttonDodajZadanie_Click(object sender, EventArgs e)",
+      "{",
+      "    if (textBoxZadanie.Text.Trim() != \"\")",
+      "    {",
+      "        listBoxZadania.Items.Add(textBoxZadanie.Text.Trim());",
+      "        textBoxZadanie.Clear();",
+      "    }",
+      "}",
+      "",
+      "private void buttonUsunZadanie_Click(object sender, EventArgs e)",
+      "{",
+      "    if (listBoxZadania.SelectedIndex >= 0)",
+      "    {",
+      "        listBoxZadania.Items.RemoveAt(listBoxZadania.SelectedIndex);",
+      "    }",
+      "    labelLiczbaZadan.Text = \"Zadań: \" + listBoxZadania.Items.Count;",
+      "}"
+    ]
+  },
+  "CTRL-09 enable / disable a field from a CheckBox (e.g. password disabled when \"generate\")": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl09",
+      "CTRL-09"
+    ],
+    "description": "enable / disable a field from a CheckBox (e.g. password disabled when \"generate\") | needs: CheckBox, TextBox (01_controls.cs)",
+    "body": [
+      "private void checkBoxGeneruj_CheckedChanged(object sender, EventArgs e)",
+      "{",
+      "    textBoxHaslo.Enabled = !checkBoxGeneruj.Checked;",
+      "    // other useful flags: ReadOnly (visible but not editable), Visible (hide completely)",
+      "}"
+    ]
+  },
+  "CTRL-10 multi-line TextBox: append lines, read-only log": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl10",
+      "CTRL-10"
+    ],
+    "description": "multi-line TextBox: append lines, read-only log | needs: TextBox textBoxLog (Multiline, ScrollBars) (01_controls.cs)",
+    "body": [
+      "private void DopiszDoLogu(string tekst)",
+      "{",
+      "    // designer: Multiline = true, ScrollBars = Vertical, WordWrap = true, ReadOnly = true",
+      "    textBoxLog.AppendText(DateTime.Now.ToString(\"HH:mm:ss\") + \"  \" + tekst + Environment.NewLine);",
+      "}"
+    ]
+  },
+  "CTRL-11 DateTimePicker: chosen date / time as text": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl11",
+      "CTRL-11"
+    ],
+    "description": "DateTimePicker: chosen date / time as text | needs: DateTimePicker dateTimePickerData (01_controls.cs)",
+    "body": [
+      "private void dateTimePickerData_ValueChanged(object sender, EventArgs e)",
+      "{",
+      "    DateTime data = dateTimePickerData.Value;",
+      "    labelData.Text = data.ToString(\"dd.MM.yyyy\") + \" (\" + data.ToString(\"dddd\") + \")\";",
+      "    // time only: designer Format = Time, ShowUpDown = true",
+      "}"
+    ]
+  },
+  "CTRL-12 clear every TextBox in a container (GroupBox / the whole form)": {
+    "scope": "csharp",
+    "prefix": [
+      "ctrl12",
+      "CTRL-12"
+    ],
+    "description": "clear every TextBox in a container (GroupBox / the whole form) | needs: GroupBox groupBoxDane (01_controls.cs)",
+    "body": [
+      "private void WyczyscPola(Control kontener)",
+      "{",
+      "    foreach (Control kontrolka in kontener.Controls)",
+      "    {",
+      "        if (kontrolka is TextBox pole)",
+      "        {",
+      "            pole.Clear();",
+      "        }",
+      "    }",
+      "}"
+    ]
+  },
+  "EVT-01 Load: run once when the window opens (read a file, fill controls)": {
+    "scope": "csharp",
+    "prefix": [
+      "evt01",
+      "EVT-01"
+    ],
+    "description": "Load: run once when the window opens (read a file, fill controls) | needs: Form event Load (02_events.cs)",
+    "body": [
+      "private void Form1_Load(object sender, EventArgs e)",
+      "{",
+      "    // double-click on an empty part of the form in the designer creates this handler",
+      "    labelStart.Text = \"Okno otwarte o \" + DateTime.Now.ToString(\"HH:mm:ss\");",
+      "}"
+    ]
+  },
+  "EVT-02 Leave: field lost focus (24.01: load images after typing the number)": {
+    "scope": "csharp",
+    "prefix": [
+      "evt02",
+      "EVT-02"
+    ],
+    "description": "Leave: field lost focus (24.01: load images after typing the number) | needs: TextBox textBoxNumer (event Leave) (02_events.cs)",
+    "body": [
+      "private void textBoxNumer_Leave(object sender, EventArgs e)",
+      "{",
+      "    labelNumer.Text = \"Opuszczono pole, numer = \" + textBoxNumer.Text;",
+      "    // Enter = the opposite (field got focus). Validating can cancel leaving: e.Cancel = true;",
+      "}"
+    ]
+  },
+  "EVT-03 ONE handler for many controls (sender = the control that fired)": {
+    "scope": "csharp",
+    "prefix": [
+      "evt03",
+      "EVT-03"
+    ],
+    "description": "ONE handler for many controls (sender = the control that fired) | needs: 3 Buttons / TrackBars / RadioButtons (02_events.cs)",
+    "body": [
+      "private void przyciskCyfry_Click(object sender, EventArgs e)",
+      "{",
+      "    Button klikniety = (Button)sender;",
+      "    labelCyfry.Text += klikniety.Text;",
+      "    // designer: for each control choose THIS method in Events -> Click (dropdown), do not double-click",
+      "}"
+    ]
+  },
+  "EVT-04 TextChanged: react while typing (live preview / counter)": {
+    "scope": "csharp",
+    "prefix": [
+      "evt04",
+      "EVT-04"
+    ],
+    "description": "TextChanged: react while typing (live preview / counter) | needs: TextBox textBoxNapis (02_events.cs)",
+    "body": [
+      "private void textBoxNapis_TextChanged(object sender, EventArgs e)",
+      "{",
+      "    labelPodglad.Text = textBoxNapis.Text.ToUpper() + \\$\"  ({textBoxNapis.Text.Length} znaków)\";",
+      "}"
+    ]
+  },
+  "EVT-05 KeyPress: allow only digits (and Backspace) in a TextBox": {
+    "scope": "csharp",
+    "prefix": [
+      "evt05",
+      "EVT-05"
+    ],
+    "description": "KeyPress: allow only digits (and Backspace) in a TextBox | needs: TextBox textBoxKod (event KeyPress) (02_events.cs)",
+    "body": [
+      "private void textBoxKod_KeyPress(object sender, KeyPressEventArgs e)",
+      "{",
+      "    if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)",
+      "    {",
+      "        e.Handled = true;   // the key is ignored",
+      "    }",
+      "}"
+    ]
+  },
+  "EVT-06 Timer: clock / countdown every second": {
+    "scope": "csharp",
+    "prefix": [
+      "evt06",
+      "EVT-06"
+    ],
+    "description": "Timer: clock / countdown every second | needs: Timer timerZegar (Toolbox -> Components -> Timer) (02_events.cs)",
+    "body": [
+      "private int pozostalo = 10;",
+      "",
+      "private void buttonStartOdliczania_Click(object sender, EventArgs e)",
+      "{",
+      "    pozostalo = 10;",
+      "    timerZegar.Interval = 1000;   // ms",
+      "    timerZegar.Start();",
+      "}",
+      "",
+      "private void timerZegar_Tick(object sender, EventArgs e)",
+      "{",
+      "    pozostalo--;",
+      "    labelOdliczanie.Text = pozostalo + \" s\";",
+      "    if (pozostalo <= 0)",
+      "    {",
+      "        timerZegar.Stop();",
+      "        labelOdliczanie.Text = \"Koniec!\";",
+      "    }",
+      "}"
+    ]
+  },
+  "EVT-07 FormClosing: ask before closing the window": {
+    "scope": "csharp",
+    "prefix": [
+      "evt07",
+      "EVT-07"
+    ],
+    "description": "FormClosing: ask before closing the window | needs: Form event FormClosing (02_events.cs)",
+    "body": [
+      "private void Form1_FormClosing(object sender, FormClosingEventArgs e)",
+      "{",
+      "    DialogResult odpowiedz = MessageBox.Show(\"Zamknąć aplikację?\", \"Pytanie\", MessageBoxButtons.YesNo, MessageBoxIcon.Question);",
+      "    if (odpowiedz == DialogResult.No)",
+      "    {",
+      "        e.Cancel = true;",
+      "    }",
+      "}"
+    ]
+  },
+  "EVT-08 click on a PictureBox / Label (e.g. lock a die) + Enter = default button": {
+    "scope": "csharp",
+    "prefix": [
+      "evt08",
+      "EVT-08"
+    ],
+    "description": "click on a PictureBox / Label (e.g. lock a die) + Enter = default button | needs: PictureBox pictureBoxKosc (02_events.cs)",
+    "body": [
+      "private bool zablokowana = false;",
+      "",
+      "private void pictureBoxKosc_Click(object sender, EventArgs e)",
+      "{",
+      "    zablokowana = !zablokowana;",
+      "    pictureBoxKosc.BackColor = zablokowana ? Color.Gray : Color.Transparent;",
+      "    // Enter presses a button: form Properties -> AcceptButton = buttonOK (Esc: CancelButton)",
+      "}"
+    ]
+  },
+  "MSG-01 MessageBox: simple message (the \"komunikat\" of most sheets)": {
+    "scope": "csharp",
+    "prefix": [
+      "msg01",
+      "MSG-01"
+    ],
+    "description": "MessageBox: simple message (the \"komunikat\" of most sheets) | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private void buttonKomunikat_Click(object sender, EventArgs e)",
+      "{",
+      "    MessageBox.Show(\"Dane przesyłki zostały wprowadzone\");",
+      "}"
+    ]
+  },
+  "MSG-02 MessageBox with title, buttons and icon": {
+    "scope": "csharp",
+    "prefix": [
+      "msg02",
+      "MSG-02"
+    ],
+    "description": "MessageBox with title, buttons and icon | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private void PokazBlad(string tresc)",
+      "{",
+      "    MessageBox.Show(tresc, \"Błąd\", MessageBoxButtons.OK, MessageBoxIcon.Error);",
+      "    // icons: Information, Warning, Error, Question",
+      "}"
+    ]
+  },
+  "MSG-03 question Yes / No and react to the answer": {
+    "scope": "csharp",
+    "prefix": [
+      "msg03",
+      "MSG-03"
+    ],
+    "description": "question Yes / No and react to the answer | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private void buttonUsun_Click(object sender, EventArgs e)",
+      "{",
+      "    if (MessageBox.Show(\"Na pewno usunąć?\", \"Potwierdzenie\", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)",
+      "    {",
+      "        labelWynikMsg.Text = \"usunięto\";",
+      "    }",
+      "    else",
+      "    {",
+      "        labelWynikMsg.Text = \"anulowano\";",
+      "    }",
+      "}"
+    ]
+  },
+  "MSG-04 message built from many fields (interpolation, new lines)": {
+    "scope": "csharp",
+    "prefix": [
+      "msg04",
+      "MSG-04"
+    ],
+    "description": "message built from many fields (interpolation, new lines) | needs: TextBoxes, ComboBox (03_messages_validation.cs)",
+    "body": [
+      "private void buttonPodsumowanie_Click(object sender, EventArgs e)",
+      "{",
+      "    string komunikat = \\$\"{textBoxImieMsg.Text} {textBoxNazwiskoMsg.Text} kolor oczu niebieskie\";",
+      "    string wieleLinii = \"Imię: \" + textBoxImieMsg.Text + \"\\n\" + \"Nazwisko: \" + textBoxNazwiskoMsg.Text;",
+      "    MessageBox.Show(komunikat + \"\\n\\n\" + wieleLinii);",
+      "}"
+    ]
+  },
+  "VAL-01 required fields: empty -> message, stop (return)": {
+    "scope": "csharp",
+    "prefix": [
+      "val01",
+      "VAL-01"
+    ],
+    "description": "required fields: empty -> message, stop (return) | needs: TextBox textBoxImieMsg, textBoxNazwiskoMsg (03_messages_validation.cs)",
+    "body": [
+      "private void buttonSprawdzPuste_Click(object sender, EventArgs e)",
+      "{",
+      "    if (string.IsNullOrWhiteSpace(textBoxImieMsg.Text) || string.IsNullOrWhiteSpace(textBoxNazwiskoMsg.Text))",
+      "    {",
+      "        MessageBox.Show(\"Wprowadź dane\");",
+      "        return;",
+      "    }",
+      "    MessageBox.Show(\"OK: \" + textBoxImieMsg.Text + \" \" + textBoxNazwiskoMsg.Text);",
+      "}"
+    ]
+  },
+  "VAL-02 exact length (e.g. postal code = 5 characters)": {
+    "scope": "csharp",
+    "prefix": [
+      "val02",
+      "VAL-02"
+    ],
+    "description": "exact length (e.g. postal code = 5 characters) | needs: TextBox textBoxKodPocztowy (03_messages_validation.cs)",
+    "body": [
+      "private bool MaDlugosc(string tekst, int dlugosc)",
+      "{",
+      "    return tekst.Length == dlugosc;",
+      "}"
+    ]
+  },
+  "VAL-03 only digits: loop version (key-friendly) and LINQ version": {
+    "scope": "csharp",
+    "prefix": [
+      "val03",
+      "VAL-03"
+    ],
+    "description": "only digits: loop version (key-friendly) and LINQ version | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private bool SameCyfry(string tekst)",
+      "{",
+      "    foreach (char znak in tekst)",
+      "    {",
+      "        if (znak < '0' || znak > '9')     // or: !char.IsDigit(znak)",
+      "        {",
+      "            return false;",
+      "        }",
+      "    }",
+      "    return true;",
+      "    // one line: return tekst.Length > 0 && tekst.All(char.IsDigit);",
+      "}",
+      "",
+      "// postal-code check of 23.06, using VAL-02 + VAL-03 (order of messages = order of the sheet)",
+      "private void buttonSprawdzKod_Click(object sender, EventArgs e)",
+      "{",
+      "    string kod = textBoxKodPocztowy.Text;",
+      "    if (!MaDlugosc(kod, 5))",
+      "    {",
+      "        MessageBox.Show(\"Nieprawidłowa liczba cyfr w kodzie pocztowym\");",
+      "    }",
+      "    else if (!SameCyfry(kod))",
+      "    {",
+      "        MessageBox.Show(\"Kod pocztowy powinien się składać z samych cyfr\");",
+      "    }",
+      "    else",
+      "    {",
+      "        MessageBox.Show(\"Dane przesyłki zostały wprowadzone\");",
+      "    }",
+      "}"
+    ]
+  },
+  "VAL-04 integer from a TextBox: int.TryParse, default value, range": {
+    "scope": "csharp",
+    "prefix": [
+      "val04",
+      "VAL-04"
+    ],
+    "description": "integer from a TextBox: int.TryParse, default value, range | needs: TextBox textBoxLiczba (03_messages_validation.cs)",
+    "body": [
+      "private int PobierzLiczbe(string tekst, int domyslna)",
+      "{",
+      "    if (int.TryParse(tekst.Trim(), out int liczba))",
+      "    {",
+      "        return liczba;",
+      "    }",
+      "    return domyslna;   // 25.06: \"nie wpisano wartości liczbowej całkowitej -> klucz 0\"",
+      "}",
+      "",
+      "private void buttonSprawdzLiczbe_Click(object sender, EventArgs e)",
+      "{",
+      "    int ile = PobierzLiczbe(textBoxLiczba.Text, 0);",
+      "    if (ile < 1 || ile > 20)",
+      "    {",
+      "        MessageBox.Show(\"Podaj liczbę od 1 do 20\");",
+      "        return;",
+      "    }",
+      "    MessageBox.Show(\"Liczba: \" + ile);",
+      "}"
+    ]
+  },
+  "VAL-05 decimal number with comma or dot (12,5 and 12.5)": {
+    "scope": "csharp",
+    "prefix": [
+      "val05",
+      "VAL-05"
+    ],
+    "description": "decimal number with comma or dot (12,5 and 12.5) | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private bool PobierzUlamek(string tekst, out double wartosc)",
+      "{",
+      "    return double.TryParse(tekst.Replace('.', ','), System.Globalization.NumberStyles.Float,",
+      "        new System.Globalization.CultureInfo(\"pl-PL\"), out wartosc);",
+      "}"
+    ]
+  },
+  "VAL-06 e-mail check: has @ and a dot after it": {
+    "scope": "csharp",
+    "prefix": [
+      "val06",
+      "VAL-06"
+    ],
+    "description": "e-mail check: has @ and a dot after it | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private bool PoprawnyEmail(string email)",
+      "{",
+      "    int malpa = email.IndexOf('@');",
+      "    return malpa > 0 && email.LastIndexOf('.') > malpa + 1 && !email.EndsWith(\".\");",
+      "    // regex: System.Text.RegularExpressions.Regex.IsMatch(email, @\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+\\$\")",
+      "}"
+    ]
+  },
+  "VAL-07 password strength: length, upper, lower, digit, special": {
+    "scope": "csharp",
+    "prefix": [
+      "val07",
+      "VAL-07"
+    ],
+    "description": "password strength: length, upper, lower, digit, special | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private string SilaHasla(string haslo)",
+      "{",
+      "    int punkty = 0;",
+      "    if (haslo.Length >= 8)",
+      "    {",
+      "        punkty++;",
+      "    }",
+      "    if (haslo.Any(char.IsUpper))",
+      "    {",
+      "        punkty++;",
+      "    }",
+      "    if (haslo.Any(char.IsLower))",
+      "    {",
+      "        punkty++;",
+      "    }",
+      "    if (haslo.Any(char.IsDigit))",
+      "    {",
+      "        punkty++;",
+      "    }",
+      "    if (haslo.Any(znak => !char.IsLetterOrDigit(znak)))",
+      "    {",
+      "        punkty++;",
+      "    }",
+      "",
+      "    if (punkty <= 2)",
+      "    {",
+      "        return \"słabe\";",
+      "    }",
+      "    if (punkty <= 4)",
+      "    {",
+      "        return \"średnie\";",
+      "    }",
+      "    return \"silne\";",
+      "}"
+    ]
+  },
+  "VAL-08 PESEL: 11 digits + checksum (weights 1 3 7 9)": {
+    "scope": "csharp",
+    "prefix": [
+      "val08",
+      "VAL-08"
+    ],
+    "description": "PESEL: 11 digits + checksum (weights 1 3 7 9) | needs: - (03_messages_validation.cs)",
+    "body": [
+      "private bool PoprawnyPesel(string pesel)",
+      "{",
+      "    if (pesel.Length != 11 || !pesel.All(char.IsDigit))",
+      "    {",
+      "        return false;",
+      "    }",
+      "    int[] wagi = { 1, 3, 7, 9, 1, 3, 7, 9, 1, 3 };",
+      "    int suma = 0;",
+      "    for (int i = 0; i < 10; i++)",
+      "    {",
+      "        suma += (pesel[i] - '0') * wagi[i];",
+      "    }",
+      "    int kontrolna = (10 - suma % 10) % 10;",
+      "    return kontrolna == pesel[10] - '0';",
+      "}"
+    ]
+  },
+  "STR-01 Caesar cipher: a-z shifted by key (negative / > 26 OK), other chars kept (25.06)": {
+    "scope": "csharp",
+    "prefix": [
+      "str01",
+      "STR-01"
+    ],
+    "description": "Caesar cipher: a-z shifted by key (negative / > 26 OK), other chars kept (25.06) | needs: - (04_strings_random.cs)",
+    "body": [
+      "public static string Szyfruj(string tekst, int klucz)",
+      "{",
+      "    int przesuniecie = ((klucz % 26) + 26) % 26;   // -3 -> 23, 29 -> 3",
+      "    string wynik = \"\";",
+      "    foreach (char znak in tekst)",
+      "    {",
+      "        if (znak >= 'a' && znak <= 'z')",
+      "        {",
+      "            wynik += (char)('a' + (znak - 'a' + przesuniecie) % 26);",
+      "        }",
+      "        else if (znak >= 'A' && znak <= 'Z')",
+      "        {",
+      "            wynik += (char)('A' + (znak - 'A' + przesuniecie) % 26);   // delete if only a-z is required",
+      "        }",
+      "        else",
+      "        {",
+      "            wynik += znak;",
+      "        }",
+      "    }",
+      "    return wynik;",
+      "}"
+    ]
+  },
+  "STR-02 decrypt Caesar = encrypt with -key": {
+    "scope": "csharp",
+    "prefix": [
+      "str02",
+      "STR-02"
+    ],
+    "description": "decrypt Caesar = encrypt with -key | needs: STR-01 (04_strings_random.cs)",
+    "body": [
+      "public static string Odszyfruj(string szyfr, int klucz)",
+      "{",
+      "    return Szyfruj(szyfr, -klucz);",
+      "}"
+    ]
+  },
+  "STR-03 reverse a string, palindrome check": {
+    "scope": "csharp",
+    "prefix": [
+      "str03",
+      "STR-03"
+    ],
+    "description": "reverse a string, palindrome check | needs: - (04_strings_random.cs)",
+    "body": [
+      "public static string Odwroc(string tekst)",
+      "{",
+      "    char[] znaki = tekst.ToCharArray();",
+      "    Array.Reverse(znaki);",
+      "    return new string(znaki);",
+      "}",
+      "",
+      "public static bool CzyPalindrom(string tekst)",
+      "{",
+      "    string czysty = tekst.Replace(\" \", \"\").ToLower();",
+      "    return czysty == Odwroc(czysty);",
+      "}"
+    ]
+  },
+  "STR-04 count vowels / digits / upper-case / a given char": {
+    "scope": "csharp",
+    "prefix": [
+      "str04",
+      "STR-04"
+    ],
+    "description": "count vowels / digits / upper-case / a given char | needs: - (04_strings_random.cs)",
+    "body": [
+      "public static int PoliczSamogloski(string tekst)",
+      "{",
+      "    int licznik = 0;",
+      "    foreach (char znak in tekst.ToLower())",
+      "    {",
+      "        if (\"aeiouyąęó\".Contains(znak))",
+      "        {",
+      "            licznik++;",
+      "        }",
+      "    }",
+      "    return licznik;",
+      "    // others: tekst.Count(char.IsDigit), tekst.Count(char.IsUpper), tekst.Count(z => z == 'a')",
+      "}"
+    ]
+  },
+  "STR-05 capitalize first letter, every word, trim extra spaces": {
+    "scope": "csharp",
+    "prefix": [
+      "str05",
+      "STR-05"
+    ],
+    "description": "capitalize first letter, every word, trim extra spaces | needs: - (04_strings_random.cs)",
+    "body": [
+      "public static string WielkaPierwsza(string tekst)",
+      "{",
+      "    tekst = tekst.Trim();",
+      "    if (tekst == \"\")",
+      "    {",
+      "        return \"\";",
+      "    }",
+      "    return char.ToUpper(tekst[0]) + tekst.Substring(1).ToLower();",
+      "}",
+      "",
+      "public static string KazdeSlowoWielka(string tekst)",
+      "{",
+      "    string[] slowa = tekst.Split(' ', StringSplitOptions.RemoveEmptyEntries);",
+      "    for (int i = 0; i < slowa.Length; i++)",
+      "    {",
+      "        slowa[i] = WielkaPierwsza(slowa[i]);",
+      "    }",
+      "    return string.Join(\" \", slowa);",
+      "}"
+    ]
+  },
+  "STR-06 random character from a set (one Random field for the whole form!)": {
+    "scope": "csharp",
+    "prefix": [
+      "str06",
+      "STR-06"
+    ],
+    "description": "random character from a set (one Random field for the whole form!) | needs: - (04_strings_random.cs)",
+    "body": [
+      "private static readonly Random losowanie = new Random();",
+      "",
+      "private static char LosowyZnak(string zestaw)",
+      "{",
+      "    return zestaw[losowanie.Next(zestaw.Length)];   // Next(n) = 0 .. n-1",
+      "}"
+    ]
+  },
+  "STR-07 password generator: lower-case + optional upper / digit / special (23.01)": {
+    "scope": "csharp",
+    "prefix": [
+      "str07",
+      "STR-07"
+    ],
+    "description": "password generator: lower-case + optional upper / digit / special (23.01) | needs: STR-06 (04_strings_random.cs)",
+    "body": [
+      "public static string GenerujHaslo(int dlugosc, bool wielkie, bool cyfry, bool specjalne)",
+      "{",
+      "    string male = \"abcdefghijklmnopqrstuvwxyz\";",
+      "    char[] haslo = new char[dlugosc];",
+      "    for (int i = 0; i < dlugosc; i++)",
+      "    {",
+      "        haslo[i] = LosowyZnak(male);",
+      "    }",
+      "    // fixed positions are allowed by the sheet; random free positions would also be fine",
+      "    if (cyfry && dlugosc > 0)",
+      "    {",
+      "        haslo[0] = LosowyZnak(\"0123456789\");",
+      "    }",
+      "    if (specjalne && dlugosc > 1)",
+      "    {",
+      "        haslo[1] = LosowyZnak(\"!@#\\$%^&*()_+-=\");",
+      "    }",
+      "    if (wielkie && dlugosc > 2)",
+      "    {",
+      "        haslo[2] = LosowyZnak(\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\");",
+      "    }",
+      "    return new string(haslo);",
+      "}"
+    ]
+  },
+  "STR-08 random integer in a range, dice 1-6, random element of a list": {
+    "scope": "csharp",
+    "prefix": [
+      "str08",
+      "STR-08"
+    ],
+    "description": "random integer in a range, dice 1-6, random element of a list | needs: STR-06 (Random field) (04_strings_random.cs)",
+    "body": [
+      "public static int LosujZakres(int min, int max)",
+      "{",
+      "    return losowanie.Next(min, max + 1);   // Next(min, maxExclusive) -> +1 to include max",
+      "}",
+      "",
+      "public static string LosowyElement(List<string> lista)",
+      "{",
+      "    return lista[losowanie.Next(lista.Count)];",
+      "}"
+    ]
+  },
+  "STR-09 shuffle a list (Fisher-Yates)": {
+    "scope": "csharp",
+    "prefix": [
+      "str09",
+      "STR-09"
+    ],
+    "description": "shuffle a list (Fisher-Yates) | needs: STR-06 (Random field) (04_strings_random.cs)",
+    "body": [
+      "public static void Tasuj<T>(List<T> lista)",
+      "{",
+      "    for (int i = lista.Count - 1; i > 0; i--)",
+      "    {",
+      "        int j = losowanie.Next(i + 1);",
+      "        (lista[i], lista[j]) = (lista[j], lista[i]);",
+      "    }",
+      "}"
+    ]
+  },
+  "STR-10 n different random numbers (lotto 6 of 49)": {
+    "scope": "csharp",
+    "prefix": [
+      "str10",
+      "STR-10"
+    ],
+    "description": "n different random numbers (lotto 6 of 49) | needs: STR-06 (Random field) (04_strings_random.cs)",
+    "body": [
+      "public static List<int> Lotto(int ile, int max)",
+      "{",
+      "    List<int> wylosowane = new List<int>();",
+      "    while (wylosowane.Count < ile)",
+      "    {",
+      "        int liczba = losowanie.Next(1, max + 1);",
+      "        if (!wylosowane.Contains(liczba))",
+      "        {",
+      "            wylosowane.Add(liczba);",
+      "        }",
+      "    }",
+      "    wylosowane.Sort();",
+      "    return wylosowane;",
+      "}"
+    ]
+  },
+  "STR-11 number formatting: 2 decimals, price, thousands, leading zeros": {
+    "scope": "csharp",
+    "prefix": [
+      "str11",
+      "STR-11"
+    ],
+    "description": "number formatting: 2 decimals, price, thousands, leading zeros | needs: - (04_strings_random.cs)",
+    "body": [
+      "public static string Formaty(double kwota, int numer)",
+      "{",
+      "    return kwota.ToString(\"F2\") + \" | \"          // 1234,50  (Polish Windows uses a comma)",
+      "         + kwota.ToString(\"N2\") + \" | \"          // 1 234,50",
+      "         + kwota.ToString(\"C\") + \" | \"           // 1 234,50 zł",
+      "         + numer.ToString(\"D3\") + \" | \"          // 007",
+      "         + \\$\"{kwota:0.0} zł\";                    // 1234,5 zł",
+      "}"
+    ]
+  },
+  "STR-12 split a line into parts / join parts (CSV \"a;b;c\")": {
+    "scope": "csharp",
+    "prefix": [
+      "str12",
+      "STR-12"
+    ],
+    "description": "split a line into parts / join parts (CSV \"a;b;c\") | needs: - (04_strings_random.cs)",
+    "body": [
+      "public static string[] Podziel(string linia)",
+      "{",
+      "    return linia.Split(';');               // parts[0], parts[1]... ; int.Parse(parts[2]) for numbers",
+      "}",
+      "",
+      "public static string Polacz(string[] czesci)",
+      "{",
+      "    return string.Join(\", \", czesci);",
+      "}"
+    ]
+  },
+  "FILE-01 records of N lines each (+ empty line) -> List of objects (24.06 Data.txt)": {
+    "scope": "csharp",
+    "prefix": [
+      "file01",
+      "FILE-01"
+    ],
+    "description": "records of N lines each (+ empty line) -> List of objects (24.06 Data.txt) | needs: class Album (COLL-01) (05_files.cs)",
+    "body": [
+      "private List<Album> WczytajAlbumy(string sciezka)",
+      "{",
+      "    List<Album> albumy = new List<Album>();",
+      "    string[] linie = File.ReadAllLines(sciezka);    // UTF-8 with BOM is handled automatically",
+      "    List<string> rekord = new List<string>();",
+      "    foreach (string linia in linie)",
+      "    {",
+      "        if (linia.Trim() == \"\")",
+      "        {",
+      "            continue;                                // empty separator line",
+      "        }",
+      "        rekord.Add(linia.Trim());",
+      "        if (rekord.Count == 5)                       // 5 = lines per record",
+      "        {",
+      "            Album album = new Album();",
+      "            album.Wykonawca = rekord[0];",
+      "            album.Tytul = rekord[1];",
+      "            album.LiczbaUtworow = int.Parse(rekord[2]);",
+      "            album.Rok = int.Parse(rekord[3]);",
+      "            album.LiczbaPobran = int.Parse(rekord[4]);",
+      "            albumy.Add(album);",
+      "            rekord.Clear();",
+      "        }",
+      "    }",
+      "    return albumy;",
+      "}"
+    ]
+  },
+  "FILE-02 one record per line with a separator (\"Jan;Kowalski;35\") -> List": {
+    "scope": "csharp",
+    "prefix": [
+      "file02",
+      "FILE-02"
+    ],
+    "description": "one record per line with a separator (\"Jan;Kowalski;35\") -> List | needs: class Osoba (05_files.cs)",
+    "body": [
+      "private List<Osoba> WczytajOsoby(string sciezka)",
+      "{",
+      "    List<Osoba> osoby = new List<Osoba>();",
+      "    foreach (string linia in File.ReadAllLines(sciezka))",
+      "    {",
+      "        string[] czesci = linia.Split(';');",
+      "        if (czesci.Length < 3)",
+      "        {",
+      "            continue;",
+      "        }",
+      "        osoby.Add(new Osoba { Imie = czesci[0], Nazwisko = czesci[1], Wiek = int.Parse(czesci[2]) });",
+      "    }",
+      "    return osoby;",
+      "}"
+    ]
+  },
+  "FILE-03 SaveFileDialog: choose a file and write text (25.06 \"Zapisz szyfr w pliku\")": {
+    "scope": "csharp",
+    "prefix": [
+      "file03",
+      "FILE-03"
+    ],
+    "description": "SaveFileDialog: choose a file and write text (25.06 \"Zapisz szyfr w pliku\") | needs: - (05_files.cs)",
+    "body": [
+      "private void buttonZapiszPlik_Click(object sender, EventArgs e)",
+      "{",
+      "    SaveFileDialog oknoZapisu = new SaveFileDialog();",
+      "    oknoZapisu.Filter = \"Pliki tekstowe (*.txt)|*.txt|Wszystkie pliki (*.*)|*.*\";",
+      "    oknoZapisu.FileName = \"wynik.txt\";",
+      "    if (oknoZapisu.ShowDialog() == DialogResult.OK)",
+      "    {",
+      "        File.WriteAllText(oknoZapisu.FileName, textBoxTrescPliku.Text);",
+      "        MessageBox.Show(\"Zapisano: \" + oknoZapisu.FileName);",
+      "    }",
+      "    // Toolbox alternative: drag a SaveFileDialog onto the form (saveFileDialog1) and use it the same way",
+      "}"
+    ]
+  },
+  "FILE-04 OpenFileDialog: choose a file and show its content": {
+    "scope": "csharp",
+    "prefix": [
+      "file04",
+      "FILE-04"
+    ],
+    "description": "OpenFileDialog: choose a file and show its content | needs: TextBox textBoxTrescPliku (Multiline) (05_files.cs)",
+    "body": [
+      "private void buttonOtworzPlik_Click(object sender, EventArgs e)",
+      "{",
+      "    OpenFileDialog oknoOtwierania = new OpenFileDialog();",
+      "    oknoOtwierania.Filter = \"Pliki tekstowe (*.txt)|*.txt|Wszystkie pliki (*.*)|*.*\";",
+      "    if (oknoOtwierania.ShowDialog() == DialogResult.OK)",
+      "    {",
+      "        textBoxTrescPliku.Text = File.ReadAllText(oknoOtwierania.FileName);",
+      "    }",
+      "}"
+    ]
+  },
+  "FILE-05 append a line to a file (log) / write many lines": {
+    "scope": "csharp",
+    "prefix": [
+      "file05",
+      "FILE-05"
+    ],
+    "description": "append a line to a file (log) / write many lines | needs: - (05_files.cs)",
+    "body": [
+      "private void DopiszLinie(string sciezka, string linia)",
+      "{",
+      "    File.AppendAllText(sciezka, linia + Environment.NewLine);",
+      "    // whole list at once: File.WriteAllLines(sciezka, listaNapisow);",
+      "}"
+    ]
+  },
+  "FILE-06 path of a file next to the .exe + check it exists": {
+    "scope": "csharp",
+    "prefix": [
+      "file06",
+      "FILE-06"
+    ],
+    "description": "path of a file next to the .exe + check it exists | needs: - (05_files.cs)",
+    "body": [
+      "private string SciezkaDanych(string nazwaPliku)",
+      "{",
+      "    string sciezka = Path.Combine(Application.StartupPath, nazwaPliku);",
+      "    if (!File.Exists(sciezka))",
+      "    {",
+      "        MessageBox.Show(\"Brak pliku: \" + sciezka + \"\\nUstaw Copy to Output Directory = Copy if newer\");",
+      "    }",
+      "    return sciezka;",
+      "}"
+    ]
+  },
+  "IMG-01 image from the app RESOURCES (\"pliki obrazów zapisane w zasobach\")": {
+    "scope": "csharp",
+    "prefix": [
+      "img01",
+      "IMG-01"
+    ],
+    "description": "image from the app RESOURCES (\"pliki obrazów zapisane w zasobach\") | needs: Properties.Resources.<name> (06_images_look.cs)",
+    "body": [
+      "private void PokazZZasobow()",
+      "{",
+      "    // 1) Project -> Properties -> Resources -> Add Resource -> Add Existing File... (pocztowka.png)",
+      "    // 2) use the file name without extension:",
+      "    //      pictureBoxPrzesylka.Image = Properties.Resources.pocztowka;",
+      "    // 3) start image in the designer: PictureBox -> Image -> \"Project resource file\" -> pick it",
+      "    // (this demo project has no resources, so it loads the same picture from a file instead)",
+      "    pictureBoxObraz.Image = Image.FromFile(Path.Combine(Application.StartupPath, \"dane\", \"list.png\"));",
+      "}"
+    ]
+  },
+  "IMG-02 image from a FILE by name, nothing when missing (24.01 <numer>-zdjecie.jpg)": {
+    "scope": "csharp",
+    "prefix": [
+      "img02",
+      "IMG-02"
+    ],
+    "description": "image from a FILE by name, nothing when missing (24.01 <numer>-zdjecie.jpg) | needs: PictureBox pictureBoxObraz (06_images_look.cs)",
+    "body": [
+      "private Image WczytajObraz(string nazwaPliku)",
+      "{",
+      "    string sciezka = Path.Combine(Application.StartupPath, nazwaPliku);",
+      "    if (File.Exists(sciezka))",
+      "    {",
+      "        return Image.FromFile(sciezka);",
+      "    }",
+      "    return null;                      // pictureBox.Image = null -> empty box",
+      "}"
+    ]
+  },
+  "IMG-03 PictureBox sizing: same height for several images, keep proportions": {
+    "scope": "csharp",
+    "prefix": [
+      "img03",
+      "IMG-03"
+    ],
+    "description": "PictureBox sizing: same height for several images, keep proportions | needs: PictureBox (06_images_look.cs)",
+    "body": [
+      "private void UstawRozmiarObrazu(PictureBox obraz)",
+      "{",
+      "    obraz.SizeMode = PictureBoxSizeMode.Zoom;   // Zoom = fit + keep ratio, StretchImage = fill, Normal = 1:1",
+      "    obraz.Height = 180;                         // \"obrazy mają tę samą wysokość\" -> same Height for all",
+      "}"
+    ]
+  },
+  "IMG-04 image on a Button (arrows) / image chosen by number (dice kosc1..6.png)": {
+    "scope": "csharp",
+    "prefix": [
+      "img04",
+      "IMG-04"
+    ],
+    "description": "image on a Button (arrows) / image chosen by number (dice kosc1..6.png) | needs: Button, ImageList or files (06_images_look.cs)",
+    "body": [
+      "private void UstawObrazPrzycisku(Button przycisk, Image obraz)",
+      "{",
+      "    przycisk.Image = obraz;                     // designer: Image = Project resource file -> obraz2",
+      "    przycisk.Text = \"\";",
+      "    przycisk.FlatStyle = FlatStyle.Flat;        // optional: no 3D border",
+      "    przycisk.FlatAppearance.BorderSize = 0;",
+      "    // dice: pictureBoxKosc.Image = WczytajObraz(\\$\"kosc{oczka}.png\");",
+      "}"
+    ]
+  },
+  "LOOK-01 named colours: window, button (UseVisualStyleBackColor = false!), text": {
+    "scope": "csharp",
+    "prefix": [
+      "look01",
+      "LOOK-01"
+    ],
+    "description": "named colours: window, button (UseVisualStyleBackColor = false!), text | needs: - (06_images_look.cs)",
+    "body": [
+      "private void UstawKolory()",
+      "{",
+      "    BackColor = Color.LightSteelBlue;           // window = Form1.BackColor",
+      "    buttonKolor.BackColor = Color.SteelBlue;    // without the next line some styles ignore BackColor",
+      "    buttonKolor.UseVisualStyleBackColor = false;",
+      "    buttonKolor.ForeColor = Color.White;",
+      "    labelKolor.ForeColor = Color.AntiqueWhite;",
+      "    // designer: BackColor -> Web tab -> pick the name the sheet gives (CadetBlue, Cornsilk, SeaGreen...)",
+      "}"
+    ]
+  },
+  "LOOK-02 hex colour from the sheet (#61D918)": {
+    "scope": "csharp",
+    "prefix": [
+      "look02",
+      "LOOK-02"
+    ],
+    "description": "hex colour from the sheet (#61D918) | needs: - (06_images_look.cs)",
+    "body": [
+      "private Color KolorHex(string hex)",
+      "{",
+      "    return ColorTranslator.FromHtml(hex);       // \"#61D918\"",
+      "    // designer writes it as Color.FromArgb(97, 217, 24) - type 97; 217; 24 in the BackColor box",
+      "}"
+    ]
+  },
+  "LOOK-03 font: size, bold, italic (from code; designer: Font -> ...)": {
+    "scope": "csharp",
+    "prefix": [
+      "look03",
+      "LOOK-03"
+    ],
+    "description": "font: size, bold, italic (from code; designer: Font -> ...) | needs: Label (06_images_look.cs)",
+    "body": [
+      "private void UstawCzcionki()",
+      "{",
+      "    labelDuzy.Font = new Font(\"Segoe UI\", 20F, FontStyle.Bold);                       // \"pogrubiona, większa\"",
+      "    labelPochylony.Font = new Font(labelPochylony.Font.FontFamily, 14F, FontStyle.Italic);",
+      "    labelOba.Font = new Font(\"Segoe UI\", 12F, FontStyle.Bold | FontStyle.Italic);",
+      "}"
+    ]
+  },
+  "LOOK-04 colour from 3 numbers / sliders (RGB 0-255) + text \"r, g, b\"": {
+    "scope": "csharp",
+    "prefix": [
+      "look04",
+      "LOOK-04"
+    ],
+    "description": "colour from 3 numbers / sliders (RGB 0-255) + text \"r, g, b\" | needs: TrackBars (CTRL-06) (06_images_look.cs)",
+    "body": [
+      "private void PokazKolor(int r, int g, int b)",
+      "{",
+      "    panelKolor.BackColor = Color.FromArgb(r, g, b);",
+      "    labelRgb.Text = r + \", \" + g + \", \" + b;",
+      "}"
+    ]
+  },
+  "LOOK-05 rounded solid border around a Label / Panel (event Paint)": {
+    "scope": "csharp",
+    "prefix": [
+      "look05",
+      "LOOK-05"
+    ],
+    "description": "rounded solid border around a Label / Panel (event Paint) | needs: Label labelRamka (event Paint) (06_images_look.cs)",
+    "body": [
+      "private void labelRamka_Paint(object sender, PaintEventArgs e)",
+      "{",
+      "    Control kontrolka = (Control)sender;",
+      "    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;",
+      "    Rectangle ramka = new Rectangle(1, 1, kontrolka.Width - 3, kontrolka.Height - 3);",
+      "    int promien = 12;",
+      "    using GraphicsPath sciezka = new GraphicsPath();",
+      "    sciezka.AddArc(ramka.X, ramka.Y, promien, promien, 180, 90);",
+      "    sciezka.AddArc(ramka.Right - promien, ramka.Y, promien, promien, 270, 90);",
+      "    sciezka.AddArc(ramka.Right - promien, ramka.Bottom - promien, promien, promien, 0, 90);",
+      "    sciezka.AddArc(ramka.X, ramka.Bottom - promien, promien, promien, 90, 90);",
+      "    sciezka.CloseFigure();",
+      "    using Pen pioro = new Pen(Color.AntiqueWhite, 2);",
+      "    e.Graphics.DrawPath(pioro, sciezka);",
+      "    // a plain (square) border needs no code: BorderStyle = FixedSingle",
+      "}"
+    ]
+  },
+  "LOOK-06 window: title with exam number, fixed size, centred, fits controls": {
+    "scope": "csharp",
+    "prefix": [
+      "look06",
+      "LOOK-06"
+    ],
+    "description": "window: title with exam number, fixed size, centred, fits controls | needs: Form properties (06_images_look.cs)",
+    "body": [
+      "private void UstawOkno()",
+      "{",
+      "    Text = \"Nadaj Przesyłkę 00000000000\";       // \"okno o nazwie ... + numer zdającego\"",
+      "    FormBorderStyle = FormBorderStyle.FixedDialog;   // no resizing",
+      "    MaximizeBox = false;",
+      "    StartPosition = FormStartPosition.CenterScreen;",
+      "    // \"szerokość dopasowana do kontrolek\": drag the form edge in the designer, or AutoSize = true",
+      "}"
+    ]
+  },
+  "LOOK-07 \"faded\" / disabled look (e.g. locked die), show / hide": {
+    "scope": "csharp",
+    "prefix": [
+      "look07",
+      "LOOK-07"
+    ],
+    "description": "\"faded\" / disabled look (e.g. locked die), show / hide | needs: - (06_images_look.cs)",
+    "body": [
+      "private void Wyszarz(Control kontrolka, bool wyszarzony)",
+      "{",
+      "    kontrolka.BackColor = wyszarzony ? Color.LightGray : SystemColors.Control;",
+      "    kontrolka.Enabled = !wyszarzony;",
+      "    // hide completely: kontrolka.Visible = false;",
+      "}"
+    ]
+  },
+  "COLL-01 class with properties for one record (2 strings + 3 ints, 24.06)": {
+    "scope": "csharp",
+    "prefix": [
+      "coll01",
+      "COLL-01"
+    ],
+    "description": "class with properties for one record (2 strings + 3 ints, 24.06) | needs: - (07_collections_classes.cs)",
+    "body": [
+      "public class Album",
+      "{",
+      "    public string Wykonawca { get; set; }",
+      "    public string Tytul { get; set; }",
+      "    public int LiczbaUtworow { get; set; }",
+      "    public int Rok { get; set; }",
+      "    public int LiczbaPobran { get; set; }     // int = 32-bit (max 2 147 483 647); long for bigger numbers",
+      "",
+      "    public override string ToString()          // what a ListBox / ComboBox shows for this object",
+      "    {",
+      "        return Wykonawca + \" - \" + Tytul;",
+      "    }",
+      "}"
+    ]
+  },
+  "COLL-07 simple record class with a constructor": {
+    "scope": "csharp",
+    "prefix": [
+      "coll07",
+      "COLL-07"
+    ],
+    "description": "simple record class with a constructor | needs: - (07_collections_classes.cs)",
+    "body": [
+      "public class Osoba",
+      "{",
+      "    public string Imie { get; set; }",
+      "    public string Nazwisko { get; set; }",
+      "    public int Wiek { get; set; }",
+      "",
+      "    public Osoba()",
+      "    {",
+      "    }",
+      "",
+      "    public Osoba(string imie, string nazwisko, int wiek)",
+      "    {",
+      "        Imie = imie;",
+      "        Nazwisko = nazwisko;",
+      "        Wiek = wiek;",
+      "    }",
+      "}"
+    ]
+  },
+  "COLL-02 current item with prev / next and wrap-around (first <-> last)": {
+    "scope": "csharp",
+    "prefix": [
+      "coll02",
+      "COLL-02"
+    ],
+    "description": "current item with prev / next and wrap-around (first <-> last) | needs: List albumy, int aktualny (07_collections_classes.cs)",
+    "body": [
+      "private List<Album> albumy = new List<Album>();",
+      "private int aktualny = 0;",
+      "",
+      "private void buttonPoprzedni_Click(object sender, EventArgs e)",
+      "{",
+      "    aktualny--;",
+      "    if (aktualny < 0)",
+      "    {",
+      "        aktualny = albumy.Count - 1;",
+      "    }",
+      "    PokazAktualny();",
+      "}",
+      "",
+      "private void buttonNastepny_Click(object sender, EventArgs e)",
+      "{",
+      "    aktualny++;",
+      "    if (aktualny >= albumy.Count)",
+      "    {",
+      "        aktualny = 0;",
+      "    }",
+      "    PokazAktualny();",
+      "    // one line: aktualny = (aktualny + 1) % albumy.Count;   back: (aktualny - 1 + albumy.Count) % albumy.Count",
+      "}"
+    ]
+  },
+  "COLL-03 change a field of the current object (+1 downloads) - stays in the list": {
+    "scope": "csharp",
+    "prefix": [
+      "coll03",
+      "COLL-03"
+    ],
+    "description": "change a field of the current object (+1 downloads) - stays in the list | needs: COLL-02 (07_collections_classes.cs)",
+    "body": [
+      "private void buttonPobierzAlbum_Click(object sender, EventArgs e)",
+      "{",
+      "    albumy[aktualny].LiczbaPobran++;",
+      "    PokazAktualny();",
+      "}",
+      "",
+      "private void PokazAktualny()",
+      "{",
+      "    Album a = albumy[aktualny];",
+      "    labelAlbum.Text = \\$\"{aktualny + 1}/{albumy.Count}: {a.Wykonawca} {a.Tytul} - pobrań {a.LiczbaPobran}\";",
+      "}"
+    ]
+  },
+  "COLL-04 LINQ: filter, find, sum, max, average, sort": {
+    "scope": "csharp",
+    "prefix": [
+      "coll04",
+      "COLL-04"
+    ],
+    "description": "LINQ: filter, find, sum, max, average, sort | needs: using System.Linq (implicit) (07_collections_classes.cs)",
+    "body": [
+      "private string Statystyki(List<Osoba> osoby)",
+      "{",
+      "    List<Osoba> dorosli = osoby.Where(o => o.Wiek >= 18).ToList();",
+      "    Osoba najstarsza = osoby.OrderByDescending(o => o.Wiek).First();",
+      "    Osoba anna = osoby.FirstOrDefault(o => o.Imie == \"Anna\");          // null when not found",
+      "    int sumaLat = osoby.Sum(o => o.Wiek);",
+      "    double sredniWiek = osoby.Average(o => o.Wiek);",
+      "    List<Osoba> wgNazwiska = osoby.OrderBy(o => o.Nazwisko).ToList();",
+      "    return \\$\"dorośli: {dorosli.Count}, najstarsza: {najstarsza.Imie}, Anna: {(anna != null ? \"jest\" : \"brak\")}, \"",
+      "         + \\$\"suma lat: {sumaLat}, średnio: {sredniWiek:F1}, pierwszy wg nazwiska: {wgNazwiska[0].Nazwisko}\";",
+      "}"
+    ]
+  },
+  "COLL-05 show a list in a ListBox (objects -> ToString) and react to selection": {
+    "scope": "csharp",
+    "prefix": [
+      "coll05",
+      "COLL-05"
+    ],
+    "description": "show a list in a ListBox (objects -> ToString) and react to selection | needs: ListBox listBoxOsoby (07_collections_classes.cs)",
+    "body": [
+      "private void WypelnijListe(List<Osoba> osoby)",
+      "{",
+      "    listBoxOsoby.Items.Clear();",
+      "    foreach (Osoba o in osoby)",
+      "    {",
+      "        listBoxOsoby.Items.Add(o.Imie + \" \" + o.Nazwisko);",
+      "    }",
+      "}",
+      "",
+      "private void listBoxOsoby_SelectedIndexChanged(object sender, EventArgs e)",
+      "{",
+      "    if (listBoxOsoby.SelectedIndex >= 0)",
+      "    {",
+      "        labelWybrana.Text = \"Wybrano nr \" + (listBoxOsoby.SelectedIndex + 1);",
+      "    }",
+      "}"
+    ]
+  },
+  "COLL-06 array of N objects created in a loop (e.g. 5 dice) + sum with a loop": {
+    "scope": "csharp",
+    "prefix": [
+      "coll06",
+      "COLL-06"
+    ],
+    "description": "array of N objects created in a loop (e.g. 5 dice) + sum with a loop | needs: - (07_collections_classes.cs)",
+    "body": [
+      "private int[] oczka = new int[5];",
+      "",
+      "private int RzucKoscmi()",
+      "{",
+      "    int suma = 0;",
+      "    for (int i = 0; i < oczka.Length; i++)",
+      "    {",
+      "        oczka[i] = Random.Shared.Next(1, 7);",
+      "        suma += oczka[i];",
+      "    }",
+      "    return suma;",
+      "}"
+    ]
+  },
+  "COLL-08 Dictionary: count occurrences / look up by key": {
+    "scope": "csharp",
+    "prefix": [
+      "coll08",
+      "COLL-08"
+    ],
+    "description": "Dictionary: count occurrences / look up by key | needs: - (07_collections_classes.cs)",
+    "body": [
+      "private string PoliczWystapienia(int[] liczby)",
+      "{",
+      "    Dictionary<int, int> ile = new Dictionary<int, int>();",
+      "    foreach (int liczba in liczby)",
+      "    {",
+      "        if (ile.ContainsKey(liczba))",
+      "        {",
+      "            ile[liczba]++;",
+      "        }",
+      "        else",
+      "        {",
+      "            ile[liczba] = 1;",
+      "        }",
+      "    }",
+      "    return string.Join(\", \", ile.OrderBy(p => p.Key).Select(p => \\$\"{p.Key}x{p.Value}\"));",
+      "}"
+    ]
+  },
+  "TEST-01 MSTest class: one [TestMethod] per case, Arrange-Act-Assert, descriptive names": {
+    "scope": "csharp",
+    "prefix": [
+      "test01",
+      "TEST-01"
+    ],
+    "description": "MSTest class: one [TestMethod] per case, Arrange-Act-Assert, descriptive names | needs: MSTest project (08_unit_tests.cs)",
+    "body": [
+      "[TestClass]",
+      "public class SzyfrTests",
+      "{",
+      "    [TestMethod]",
+      "    public void Szyfruj_KluczDodatni_PrzesuwaLitery()",
+      "    {",
+      "        // Arrange",
+      "        string tekst = \"abc\";",
+      "        int klucz = 3;",
+      "",
+      "        // Act",
+      "        string wynik = Demo04Strings.Szyfruj(tekst, klucz);",
+      "",
+      "        // Assert",
+      "        Assert.AreEqual(\"def\", wynik);",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void Szyfruj_LiteryNaKoncuAlfabetu_ZawijaNaPoczatek()",
+      "    {",
+      "        Assert.AreEqual(\"abc\", Demo04Strings.Szyfruj(\"xyz\", 3));",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void Szyfruj_KluczUjemny_Odszyfrowuje()",
+      "    {",
+      "        Assert.AreEqual(\"abc\", Demo04Strings.Szyfruj(\"def\", -3));",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void Szyfruj_KluczWiekszyNiz26_DzialaJakModulo()",
+      "    {",
+      "        Assert.AreEqual(\"def\", Demo04Strings.Szyfruj(\"abc\", 29));",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void Szyfruj_SpacjaWTekscie_ZostajeBezZmian()",
+      "    {",
+      "        Assert.AreEqual(\"cd ef\", Demo04Strings.Szyfruj(\"ab cd\", 2));",
+      "    }",
+      "}"
+    ]
+  },
+  "TEST-02 other asserts: IsTrue / IsFalse / IsNull / AreNotEqual / ThrowsException": {
+    "scope": "csharp",
+    "prefix": [
+      "test02",
+      "TEST-02"
+    ],
+    "description": "other asserts: IsTrue / IsFalse / IsNull / AreNotEqual / ThrowsException | needs: MSTest project (08_unit_tests.cs)",
+    "body": [
+      "[TestClass]",
+      "public class InneAsercjeTests",
+      "{",
+      "    [TestMethod]",
+      "    public void CzyPalindrom_Kajak_ZwracaPrawde()",
+      "    {",
+      "        Assert.IsTrue(Demo04Strings.CzyPalindrom(\"Kajak\"));",
+      "        Assert.IsFalse(Demo04Strings.CzyPalindrom(\"React\"));",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void Lotto_SzescLiczb_BezPowtorzen()",
+      "    {",
+      "        List<int> liczby = Demo04Strings.Lotto(6, 49);",
+      "        Assert.AreEqual(6, liczby.Distinct().Count());",
+      "        Assert.IsTrue(liczby.All(l => l >= 1 && l <= 49));",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void WielkaPierwsza_PustyTekst_ZwracaPusty()",
+      "    {",
+      "        Assert.AreEqual(\"\", Demo04Strings.WielkaPierwsza(\"   \"));",
+      "        Assert.AreNotEqual(\"ala\", Demo04Strings.WielkaPierwsza(\"ala\"));",
+      "    }",
+      "",
+      "    [TestMethod]",
+      "    public void Podziel_Null_RzucaWyjatek()",
+      "    {",
+      "        Assert.ThrowsException<NullReferenceException>(() => Demo04Strings.Podziel(null));",
+      "    }",
+      "}"
+    ]
+  },
+  "TEST-03 many cases in ONE method with [DataRow] (if the sheet allows; 25.06 wants separate methods)": {
+    "scope": "csharp",
+    "prefix": [
+      "test03",
+      "TEST-03"
+    ],
+    "description": "many cases in ONE method with [DataRow] (if the sheet allows; 25.06 wants separate methods) | needs: MSTest project (08_unit_tests.cs)",
+    "body": [
+      "[TestClass]",
+      "public class SzyfrDataRowTests",
+      "{",
+      "    [TestMethod]",
+      "    [DataRow(\"abc\", 3, \"def\")]",
+      "    [DataRow(\"xyz\", 3, \"abc\")]",
+      "    [DataRow(\"def\", -3, \"abc\")]",
+      "    [DataRow(\"abc\", 29, \"def\")]",
+      "    [DataRow(\"ab cd\", 2, \"cd ef\")]",
+      "    [DataRow(\"abc\", 0, \"abc\")]",
+      "    public void Szyfruj_PrzypadkiZTabeli(string tekst, int klucz, string oczekiwany)",
+      "    {",
+      "        Assert.AreEqual(oczekiwany, Demo04Strings.Szyfruj(tekst, klucz));",
+      "    }",
+      "}"
+    ]
+  },
+  "TEST-04 test project file that restores OFFLINE (versions shipped with Visual Studio 2022)": {
+    "scope": "csharp",
+    "prefix": [
+      "test04",
+      "TEST-04"
+    ],
+    "description": "test project file that restores OFFLINE (versions shipped with Visual Studio 2022) | needs: - (08_unit_tests.cs)",
+    "body": [
+      "// <Project Sdk=\"Microsoft.NET.Sdk\">",
+      "//   <PropertyGroup>",
+      "//     <TargetFramework>net8.0</TargetFramework>   <!-- same as the tested project; -windows for WinForms -->",
+      "//     <IsTestProject>true</IsTestProject>",
+      "//   </PropertyGroup>",
+      "//   <ItemGroup>",
+      "//     <PackageReference Include=\"Microsoft.NET.Test.Sdk\" Version=\"17.10.0-preview-24080-01\" />",
+      "//     <PackageReference Include=\"MSTest.TestAdapter\" Version=\"3.1.1\" />",
+      "//     <PackageReference Include=\"MSTest.TestFramework\" Version=\"3.1.1\" />",
+      "//   </ItemGroup>",
+      "//   <ItemGroup>",
+      "//     <ProjectReference Include=\"..\\Konsola\\Konsola.csproj\" />",
+      "//   </ItemGroup>",
+      "//   <ItemGroup>",
+      "//     <Using Include=\"Microsoft.VisualStudio.TestTools.UnitTesting\" />",
+      "//   </ItemGroup>",
+      "// </Project>",
+      "// Check what YOUR exam PC has: C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\<package>\\<version>"
+    ]
+  },
+  "DOC-01 function / method header comment (Listing 1 pattern)": {
+    "scope": "csharp",
+    "prefix": [
+      "doc01",
+      "DOC-01"
+    ],
+    "description": "function / method header comment (Listing 1 pattern) | needs: - (09_documentation.cs)",
+    "body": [
+      "/**********************************************",
+      " nazwa funkcji: Szyfruj",
+      " opis funkcji: szyfruje tekst szyfrem Cezara, przesuwając każdą małą literę o klucz pozycji",
+      " parametry: tekst - tekst jawny do zaszyfrowania",
+      "            klucz - liczba całkowita, przesunięcie w alfabecie (może być ujemna)",
+      " zwracany typ i opis: string - tekst zaszyfrowany",
+      " autor: 00000000000",
+      "***********************************************/",
+      "private string SzyfrujDoc(string tekst, int klucz)",
+      "{",
+      "    return Demo04Strings.Szyfruj(tekst, klucz);",
+      "}"
+    ]
+  },
+  "DOC-02 class header comment (2023 pattern)": {
+    "scope": "csharp",
+    "prefix": [
+      "doc02",
+      "DOC-02"
+    ],
+    "description": "class header comment (2023 pattern) | needs: - (09_documentation.cs)",
+    "body": [
+      "/**********************************************",
+      " nazwa klasy: Album",
+      " opis klasy: przechowuje dane jednego albumu muzycznego wczytanego z pliku",
+      " pola: Wykonawca - nazwa wykonawcy",
+      "       Tytul - tytuł albumu",
+      "       LiczbaUtworow - liczba utworów na albumie",
+      "       Rok - rok wydania",
+      "       LiczbaPobran - liczba pobrań",
+      " autor: 00000000000",
+      "***********************************************/",
+      "private class AlbumDoc",
+      "{",
+      "}"
+    ]
+  },
+  "DOC-03 function WITHOUT parameters / return value -> write \"brak\"": {
+    "scope": "csharp",
+    "prefix": [
+      "doc03",
+      "DOC-03"
+    ],
+    "description": "function WITHOUT parameters / return value -> write \"brak\" | needs: - (09_documentation.cs)",
+    "body": [
+      "/**********************************************",
+      " nazwa funkcji: PokazAlbum",
+      " opis funkcji: wyświetla w etykietach dane aktualnie wybranego albumu",
+      " parametry: brak",
+      " zwracany typ i opis: brak (void)",
+      " autor: 00000000000",
+      "***********************************************/",
+      "private void PokazAlbumDoc()",
+      "{",
+      "}"
+    ]
+  }
+}

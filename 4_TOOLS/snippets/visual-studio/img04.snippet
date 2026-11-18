@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>IMG-04 image on a Button (arrows) / image chosen by number (dice kosc1..6.png)</Title>
+      <Shortcut>img04</Shortcut>
+      <Description>image on a Button (arrows) / image chosen by number (dice kosc1..6.png) | needs: Button, ImageList or files (06_images_look.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void UstawObrazPrzycisku(Button przycisk, Image obraz)
+{
+    przycisk.Image = obraz;                     // designer: Image = Project resource file -> obraz2
+    przycisk.Text = "";
+    przycisk.FlatStyle = FlatStyle.Flat;        // optional: no 3D border
+    przycisk.FlatAppearance.BorderSize = 0;
+    // dice: pictureBoxKosc.Image = WczytajObraz($"kosc{oczka}.png");
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

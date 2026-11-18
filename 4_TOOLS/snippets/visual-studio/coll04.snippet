@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>COLL-04 LINQ: filter, find, sum, max, average, sort</Title>
+      <Shortcut>coll04</Shortcut>
+      <Description>LINQ: filter, find, sum, max, average, sort | needs: using System.Linq (implicit) (07_collections_classes.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private string Statystyki(List<Osoba> osoby)
+{
+    List<Osoba> dorosli = osoby.Where(o => o.Wiek >= 18).ToList();
+    Osoba najstarsza = osoby.OrderByDescending(o => o.Wiek).First();
+    Osoba anna = osoby.FirstOrDefault(o => o.Imie == "Anna");          // null when not found
+    int sumaLat = osoby.Sum(o => o.Wiek);
+    double sredniWiek = osoby.Average(o => o.Wiek);
+    List<Osoba> wgNazwiska = osoby.OrderBy(o => o.Nazwisko).ToList();
+    return $"dorośli: {dorosli.Count}, najstarsza: {najstarsza.Imie}, Anna: {(anna != null ? "jest" : "brak")}, "
+         + $"suma lat: {sumaLat}, średnio: {sredniWiek:F1}, pierwszy wg nazwiska: {wgNazwiska[0].Nazwisko}";
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

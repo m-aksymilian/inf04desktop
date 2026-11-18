@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>MSG-02 MessageBox with title, buttons and icon</Title>
+      <Shortcut>msg02</Shortcut>
+      <Description>MessageBox with title, buttons and icon | needs: - (03_messages_validation.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void PokazBlad(string tresc)
+{
+    MessageBox.Show(tresc, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    // icons: Information, Warning, Error, Question
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

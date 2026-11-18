@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>DOC-01 function / method header comment (Listing 1 pattern)</Title>
+      <Shortcut>doc01</Shortcut>
+      <Description>function / method header comment (Listing 1 pattern) | needs: - (09_documentation.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[/**********************************************
+ nazwa funkcji: Szyfruj
+ opis funkcji: szyfruje tekst szyfrem Cezara, przesuwając każdą małą literę o klucz pozycji
+ parametry: tekst - tekst jawny do zaszyfrowania
+            klucz - liczba całkowita, przesunięcie w alfabecie (może być ujemna)
+ zwracany typ i opis: string - tekst zaszyfrowany
+ autor: 00000000000
+***********************************************/
+private string SzyfrujDoc(string tekst, int klucz)
+{
+    return Demo04Strings.Szyfruj(tekst, klucz);
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>LOOK-06 window: title with exam number, fixed size, centred, fits controls</Title>
+      <Shortcut>look06</Shortcut>
+      <Description>window: title with exam number, fixed size, centred, fits controls | needs: Form properties (06_images_look.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void UstawOkno()
+{
+    Text = "Nadaj Przesyłkę 00000000000";       // "okno o nazwie ... + numer zdającego"
+    FormBorderStyle = FormBorderStyle.FixedDialog;   // no resizing
+    MaximizeBox = false;
+    StartPosition = FormStartPosition.CenterScreen;
+    // "szerokość dopasowana do kontrolek": drag the form edge in the designer, or AutoSize = true
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

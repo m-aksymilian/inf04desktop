@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>FILE-01 records of N lines each (+ empty line) -&gt; List of objects (24.06 Data.txt)</Title>
+      <Shortcut>file01</Shortcut>
+      <Description>records of N lines each (+ empty line) -&gt; List of objects (24.06 Data.txt) | needs: class Album (COLL-01) (05_files.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private List<Album> WczytajAlbumy(string sciezka)
+{
+    List<Album> albumy = new List<Album>();
+    string[] linie = File.ReadAllLines(sciezka);    // UTF-8 with BOM is handled automatically
+    List<string> rekord = new List<string>();
+    foreach (string linia in linie)
+    {
+        if (linia.Trim() == "")
+        {
+            continue;                                // empty separator line
+        }
+        rekord.Add(linia.Trim());
+        if (rekord.Count == 5)                       // 5 = lines per record
+        {
+            Album album = new Album();
+            album.Wykonawca = rekord[0];
+            album.Tytul = rekord[1];
+            album.LiczbaUtworow = int.Parse(rekord[2]);
+            album.Rok = int.Parse(rekord[3]);
+            album.LiczbaPobran = int.Parse(rekord[4]);
+            albumy.Add(album);
+            rekord.Clear();
+        }
+    }
+    return albumy;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

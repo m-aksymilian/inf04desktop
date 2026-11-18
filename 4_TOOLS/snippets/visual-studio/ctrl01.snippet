@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>CTRL-01 TextBox: read (Trim), write, clear, focus</Title>
+      <Shortcut>ctrl01</Shortcut>
+      <Description>TextBox: read (Trim), write, clear, focus | needs: TextBox textBoxImie, Label labelPowitanie, Button (01_controls.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonPowitaj_Click(object sender, EventArgs e)
+{
+    string imie = textBoxImie.Text.Trim();
+    labelPowitanie.Text = "Witaj, " + imie + "!";
+    textBoxImie.Clear();
+    textBoxImie.Focus();
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

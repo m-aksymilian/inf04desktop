@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>COLL-01 class with properties for one record (2 strings + 3 ints, 24.06)</Title>
+      <Shortcut>coll01</Shortcut>
+      <Description>class with properties for one record (2 strings + 3 ints, 24.06) | needs: - (07_collections_classes.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public class Album
+{
+    public string Wykonawca { get; set; }
+    public string Tytul { get; set; }
+    public int LiczbaUtworow { get; set; }
+    public int Rok { get; set; }
+    public int LiczbaPobran { get; set; }     // int = 32-bit (max 2 147 483 647); long for bigger numbers
+
+    public override string ToString()          // what a ListBox / ComboBox shows for this object
+    {
+        return Wykonawca + " - " + Tytul;
+    }
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

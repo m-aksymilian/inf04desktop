@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>STR-03 reverse a string, palindrome check</Title>
+      <Shortcut>str03</Shortcut>
+      <Description>reverse a string, palindrome check | needs: - (04_strings_random.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static string Odwroc(string tekst)
+{
+    char[] znaki = tekst.ToCharArray();
+    Array.Reverse(znaki);
+    return new string(znaki);
+}
+
+public static bool CzyPalindrom(string tekst)
+{
+    string czysty = tekst.Replace(" ", "").ToLower();
+    return czysty == Odwroc(czysty);
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

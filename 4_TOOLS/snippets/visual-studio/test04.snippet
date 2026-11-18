@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>TEST-04 test project file that restores OFFLINE (versions shipped with Visual Studio 2022)</Title>
+      <Shortcut>test04</Shortcut>
+      <Description>test project file that restores OFFLINE (versions shipped with Visual Studio 2022) | needs: - (08_unit_tests.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[// <Project Sdk="Microsoft.NET.Sdk">
+//   <PropertyGroup>
+//     <TargetFramework>net8.0</TargetFramework>   <!-- same as the tested project; -windows for WinForms -->
+//     <IsTestProject>true</IsTestProject>
+//   </PropertyGroup>
+//   <ItemGroup>
+//     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0-preview-24080-01" />
+//     <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
+//     <PackageReference Include="MSTest.TestFramework" Version="3.1.1" />
+//   </ItemGroup>
+//   <ItemGroup>
+//     <ProjectReference Include="..\Konsola\Konsola.csproj" />
+//   </ItemGroup>
+//   <ItemGroup>
+//     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+//   </ItemGroup>
+// </Project>
+// Check what YOUR exam PC has: C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\<package>\<version>~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

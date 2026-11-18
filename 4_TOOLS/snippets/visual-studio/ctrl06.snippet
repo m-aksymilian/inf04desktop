@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>CTRL-06 TrackBar (slider): range, value -&gt; label</Title>
+      <Shortcut>ctrl06</Shortcut>
+      <Description>TrackBar (slider): range, value -&gt; label | needs: TrackBar trackBarWartosc, Label labelWartosc (01_controls.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void trackBarWartosc_ValueChanged(object sender, EventArgs e)
+{
+    // designer: Minimum = 0, Maximum = 255, Value = 255, TickFrequency = 15
+    labelWartosc.Text = trackBarWartosc.Value.ToString();
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

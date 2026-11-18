@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>VAL-02 exact length (e.g. postal code = 5 characters)</Title>
+      <Shortcut>val02</Shortcut>
+      <Description>exact length (e.g. postal code = 5 characters) | needs: TextBox textBoxKodPocztowy (03_messages_validation.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private bool MaDlugosc(string tekst, int dlugosc)
+{
+    return tekst.Length == dlugosc;
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

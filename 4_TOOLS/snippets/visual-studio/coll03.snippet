@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>COLL-03 change a field of the current object (+1 downloads) - stays in the list</Title>
+      <Shortcut>coll03</Shortcut>
+      <Description>change a field of the current object (+1 downloads) - stays in the list | needs: COLL-02 (07_collections_classes.cs)</Description>
+      <Author>INF.04 toolbox</Author>
+      <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
+    </Header>
+    <Snippet>
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonPobierzAlbum_Click(object sender, EventArgs e)
+{
+    albumy[aktualny].LiczbaPobran++;
+    PokazAktualny();
+}
+
+private void PokazAktualny()
+{
+    Album a = albumy[aktualny];
+    labelAlbum.Text = $"{aktualny + 1}/{albumy.Count}: {a.Wykonawca} {a.Tytul} - pobrań {a.LiczbaPobran}";
+}~end~]]></Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>
