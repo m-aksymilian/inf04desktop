@@ -13,6 +13,7 @@
 private void trackBarWartosc_ValueChanged(object sender, EventArgs e)
 {
     // designer: Minimum = 0, Maximum = 255, Value = 255, TickFrequency = 15
+    // Maximum changed from code to less than Value? Value drops too, but WITHOUT ValueChanged: refresh the label yourself
     labelWartosc.Text = trackBarWartosc.Value.ToString();
 }~end~]]></Code>
     </Snippet>

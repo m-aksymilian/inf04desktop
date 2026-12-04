@@ -2,49 +2,25 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>COLL-02 current item with prev / next and wrap-around (24.06 «  »: first &lt;-&gt; last)</Title>
+      <Title>COLL-02 simple record class with a constructor</Title>
       <Shortcut>coll02</Shortcut>
-      <Description>current item with prev / next and wrap-around (24.06 «  »: first &lt;-&gt; last) | needs: Label labelWykonawca, Label labelTytul, Label labelLiczbaUtworow, Label labelRok, Label labelLiczbaPobran + paste COLL-01 (07_collections_classes.cs)</Description>
+      <Description>simple record class with a constructor | needs: - (07_collections_classes.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Label labelWykonawca, Label labelTytul, Label labelLiczbaUtworow, Label labelRok, Label labelLiczbaPobran
-private List<Album> albumy = new List<Album>();
-private int aktualny = 0;
-
-private void PokazAlbum()
+      <Code Language="csharp" Delimiter="~"><![CDATA[public class Osoba
 {
-    if (albumy.Count == 0)
-    {
-        return;
-    }
-    Album album = albumy[aktualny];
-    labelWykonawca.Text = album.Wykonawca;
-    labelTytul.Text = album.Tytul;
-    labelLiczbaUtworow.Text = album.LiczbaUtworow + " utworów";
-    labelRok.Text = "Rok wydania: " + album.Rok;
-    labelLiczbaPobran.Text = "Pobrań: " + album.LiczbaPobran;
-}
+    public string Imie;
+    public string Nazwisko;
+    public int Wiek;
 
-private void buttonPoprzedni_Click(object sender, EventArgs e)
-{
-    aktualny--;
-    if (aktualny < 0)
+    public Osoba(string imie, string nazwisko, int wiek)
     {
-        aktualny = albumy.Count - 1;   // first -> last
+        Imie = imie;
+        Nazwisko = nazwisko;
+        Wiek = wiek;
     }
-    PokazAlbum();
-}
-
-private void buttonNastepny_Click(object sender, EventArgs e)
-{
-    aktualny++;
-    if (aktualny >= albumy.Count)
-    {
-        aktualny = 0;                  // last -> first
-    }
-    PokazAlbum();
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

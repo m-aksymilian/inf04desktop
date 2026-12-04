@@ -201,7 +201,6 @@ public class Demo04Strings : DemoForm
 
     public Demo04Strings() : base("04 strings & random")
     {
-        int Klucz() => int.TryParse(textBoxKlucz.Text, out int k) ? k : 0;
         Row("input (text, key)", textBoxWejscie, textBoxKlucz);
         Row("STR-01..05",
             Btn("Szyfruj", (s, e) => labelStr.Text = Szyfruj(textBoxWejscie.Text, Klucz())),
@@ -212,10 +211,17 @@ public class Demo04Strings : DemoForm
         Row("STR-07 password", textBoxIleZnakow, checkBoxMaleWielkie, checkBoxCyfry, checkBoxZnakiSpecjalne, Btn("Generuj hasło", buttonGenerujHaslo_Click));
         Row("STR-08..12",
             Btn("Kostka", (s, e) => labelStr.Text = LosujZakres(1, 6).ToString()),
-            Btn("Tasuj", (s, e) => { var l = new List<int> { 1, 2, 3, 4, 5 }; Tasuj(l); labelStr.Text = string.Join(" ", l); }),
+            Btn("Tasuj", (s, e) => { List<int> liczby = new List<int> { 1, 2, 3, 4, 5 }; Tasuj(liczby); labelStr.Text = string.Join(" ", liczby); }),
             Btn("Lotto", (s, e) => labelStr.Text = string.Join(", ", Lotto(6, 49))),
             Btn("Cena", (s, e) => labelStr.Text = DwaMiejsca(1234.5)),
             Btn("Split", (s, e) => labelStr.Text = Polacz(Podziel("Jan;Kowalski;35"))));
         Row("result", labelStr);
+    }
+
+    private int Klucz()
+    {
+        int klucz = 0;
+        int.TryParse(textBoxKlucz.Text, out klucz);
+        return klucz;
     }
 }

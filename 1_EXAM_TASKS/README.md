@@ -17,6 +17,40 @@ Folder names: `<category>_<topic>__<YYYY-MM>_task<N>`, where the date and task n
 | [slider_rgb_color__2025-06_task1](slider_rgb_color__2025-06_task1/README.md) | 01-25.06-SG (+AG) | 3 TrackBars → colour; button copies it | sliders, `Color.FromArgb`, one handler for many controls |
 | [string_caesar_cipher_tests__2025-06_task2](string_caesar_cipher_tests__2025-06_task2/README.md) | 02-25.06-SG | Caesar cipher GUI + SaveFileDialog + **console + unit tests** | cipher / text processing, **save to file**, **MSTest** tests, rounded border |
 
+## Rules in every desktop grading key
+- "Kryteria … sprawdzić w kodzie źródłowym": the code is read, and the elements must be syntactically correct.
+- If the app does not compile **because of your files**, all the "running" criteria fail. Errors elsewhere (libraries) get judged from code + screenshots.
+- **Window title** with **your exam number** is always checked. It is usually also the first criterion with the list of controls.
+- **Colours** are checked: window background, button background/foreground, label font colour. Use the exact named colour (`Color.CadetBlue`) or the hex value (`ColorTranslator.FromHtml("#5F9EA0")`).
+- **Event handlers** must exist: "Po wciśnięciu przycisku wywoływana jest funkcja".
+- **Readable code**: one statement per line, spaces around operators, consistent braces, meaningful names. Default `button1` / `textBox1` names count against you. Rename controls (`buttonZatwierdz`, `textBoxImie`).
+- Typos in displayed texts are tolerated ("Dopuszcza się literówki").
+- **Deliverables:** the folder `desktopowa` (2023.06: `desktop`) contains:
+  - the **zipped whole project** (`desktopowa.zip` / `desktop.zip`),
+  - the modified source files **outside** the zip (`Form1.cs` + `Form1.Designer.cs`),
+  - optionally the executable.
+- **Screenshots:** `desktop1`, `desktop2`, … of the whole screen, with the taskbar and the IDE visible.
+- **egzamin document:** OS, IDE names, programming languages (2023–2024: office document with signed screenshots).
+- **Documentation comment** (function header) is required in the **console** app, with `autor: <numer>`. The C++ toolbox has the template.
+
+---
+
+## Patterns across the 6 tasks (what to expect next)
+| Pattern | 23.01 | 23.06 | 24.01 | 24.06 | 25.06a | 25.06b |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Title with your number | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Exact window / button / label colours | ✔ | | ✔ | ✔ | ✔ | ✔ |
+| GroupBox + RadioButtons / CheckBoxes | ✔ | ✔ | ✔ | | | |
+| ComboBox with fixed items | ✔ | | | | | |
+| MessageBox with formatted text | ✔ | ✔ | ✔ | | | |
+| Validation (length, digits, empty, int) | | ✔ | ✔ | | | ✔ |
+| Images (resources / file by name / button image) | | ✔ | ✔ | ✔ | | |
+| Event other than Click (Leave, Scroll, Load, Paint) | | | Leave | Load | Scroll | Paint |
+| File read / write (records, SaveFileDialog) | | | | read | | write |
+| List of objects + index with wrap-around | | | | ✔ | | |
+| Random characters (password) | ✔ | | | | | |
+| Unit tests | | | | | | ✔ |
+
 ## Sheets, keys and materials
 
 | Exam | Sheet | Key | Materials + archive password |
@@ -28,7 +62,7 @@ Folder names: `<category>_<topic>__<YYYY-MM>_task<N>`, where the date and task n
 | 01-25.06-SG | [SG](slider_rgb_color__2025-06_task1/exam_sheet_2025-06_task1_SG.pdf), [AG](slider_rgb_color__2025-06_task1/exam_sheet_2025-06_task1_AG.pdf) | [pdf](slider_rgb_color__2025-06_task1/grading_key_2025-06_task1_SG.pdf) | none |
 | 02-25.06-SG | [SG](string_caesar_cipher_tests__2025-06_task2/exam_sheet_2025-06_task2_SG.pdf) | [pdf](string_caesar_cipher_tests__2025-06_task2/grading_key_2025-06_task2_SG.pdf) | none |
 
-AG = the same task adapted for students with special needs. The SD sheets of those years have mobile/web parts, not desktop ones. The full specs as text are in [../desktop-tasks.md](../desktop-tasks.md).
+AG = the same task adapted for students with special needs. The SD sheets of those years have mobile/web parts, not desktop ones.
 Sources: praktycznyegzamin.pl/inf04/praktyka; the 2025 sheets and all keys from github.com/Technikum-TEB-Edukacja-we-Wroclawiu/INF.04-rozwiazania (`_arkusze/`).
 
 ## What to copy from an exam task

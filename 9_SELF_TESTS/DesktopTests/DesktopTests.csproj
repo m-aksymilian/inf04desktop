@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Toolbox self-test (NOT exam code): opens every ready app, clicks through the key's checks,
+  <!-- Toolbox self-test (NOT exam code): opens every ready app (exam tasks + practice), clicks through the key's checks,
        captures MessageBoxes and saves screenshots to 9_SELF_TESTS/screenshots. Run: dotnet run (in this folder)
        No NuGet packages -> works offline. -->
   <PropertyGroup>
@@ -18,6 +18,11 @@
     <ProjectReference Include="..\..\1_EXAM_TASKS\file_music_albums__2024-06_task2\MojeDzwieki\MojeDzwieki.csproj" />
     <ProjectReference Include="..\..\1_EXAM_TASKS\slider_rgb_color__2025-06_task1\WzornikRGB\WzornikRGB.csproj" />
     <ProjectReference Include="..\..\1_EXAM_TASKS\string_caesar_cipher_tests__2025-06_task2\Szyfrowanie\Szyfrowanie.csproj" />
+    <ProjectReference Include="..\..\2_PRACTICE\01_register_account\RejestracjaKonta\RejestracjaKonta.csproj" />
+    <ProjectReference Include="..\..\2_PRACTICE\02_vet_visit\WizytaWeterynarz\WizytaWeterynarz.csproj" />
+    <ProjectReference Include="..\..\2_PRACTICE\03_dice_game\GraWKosci\GraWKosci.csproj" />
+    <ProjectReference Include="..\..\2_PRACTICE\04_quiz\Quiz\Quiz.csproj" />
+    <ProjectReference Include="..\..\2_PRACTICE\05_notes\Notatki\Notatki.csproj" />
     <ProjectReference Include="..\..\3_COMPONENTS\BlocksDemo\BlocksDemo.csproj" />
   </ItemGroup>
 

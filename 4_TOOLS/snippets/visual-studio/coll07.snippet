@@ -2,25 +2,24 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>COLL-07 simple record class with a constructor</Title>
+      <Title>COLL-07 array of 5 numbers filled in a loop (5 dice) + sum</Title>
       <Shortcut>coll07</Shortcut>
-      <Description>simple record class with a constructor | needs: - (07_collections_classes.cs)</Description>
+      <Description>array of 5 numbers filled in a loop (5 dice) + sum | needs: + paste STR-06 (07_collections_classes.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[public class Osoba
-{
-    public string Imie;
-    public string Nazwisko;
-    public int Wiek;
+      <Code Language="csharp" Delimiter="~"><![CDATA[private int[] oczka = new int[5];       // losowanie = the one Random field of the form (STR-06)
 
-    public Osoba(string imie, string nazwisko, int wiek)
+private int RzucKoscmi()
+{
+    int suma = 0;
+    for (int i = 0; i < oczka.Length; i++)
     {
-        Imie = imie;
-        Nazwisko = nazwisko;
-        Wiek = wiek;
+        oczka[i] = losowanie.Next(1, 7);   // 1..6
+        suma += oczka[i];
     }
+    return suma;
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

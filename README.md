@@ -1,7 +1,7 @@
 # INF.04 desktop toolbox + playbook (C# WinForms)
 
 The desktop part of my INF.04 toolbox (siblings: `C--` console, `inf04-mobile` Android, `inf04-react` web).
-**Every official INF.04 desktop task 2023–2025 is solved** (6 tasks), and there are **76 paste-ready components**. Everything builds and is clicked through by `9_SELF_TESTS`.
+**Every official INF.04 desktop task 2023–2025 is solved** (6 tasks), plus 5 practice apps and **75 paste-ready components**. Everything builds and is clicked through by `9_SELF_TESTS`.
 
 ## What do you need? → go here
 
@@ -9,23 +9,41 @@ The desktop part of my INF.04 toolbox (siblings: `C--` console, `inf04-mobile` A
 |---|---|
 | **the steps for exam day** | [Exam day – steps](#exam-day--steps) below |
 | **the exact task from a past exam** | [1_EXAM_TASKS](1_EXAM_TASKS/README.md): one folder per task with the project, sheet, grading key, materials and README |
-| **code for one thing** (ComboBox, Leave event, read a file, Caesar, MessageBox, colours…) | [3_COMPONENTS](3_COMPONENTS/README.md): search by the **sheet's Polish wording** in its phrase table, or Ctrl+F |
+| **a bigger app like a likely task** (form + validation, dice, quiz, notes…) | [2_PRACTICE](2_PRACTICE/README.md): 5 apps |
+| **code for one thing** (ComboBox, Leave event, read a file, Caesar, MessageBox, colours…) | [3_COMPONENTS](3_COMPONENTS/README.md): 75 components, or the [sheet phrase → component](#sheet-phrase--component) table below |
 | to **see a component working** before copying it | `3_COMPONENTS/BlocksDemo` → run it, one window per component file |
 | to **start the exam** (folders + empty projects with my number) | [4_TOOLS](4_TOOLS/README.md) → `nowy-projekt.bat <numer>` (it copies [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md)) |
 | to **hand in** (zip without bin/obj, sources + exe outside) | [4_TOOLS](4_TOOLS/README.md) → `spakuj.bat <folder>` |
 | **unit tests** (MSTest, offline) | [string_caesar_cipher_tests__2025-06_task2](1_EXAM_TASKS/string_caesar_cipher_tests__2025-06_task2/README.md) + components TEST-01..04 |
 | the **documentation comment** (nagłówek funkcji/klasy) | DOC-01 / DOC-02 in `3_COMPONENTS/09_documentation.cs` |
-| the **exact requirements / grading key** of a past task | the task's folder (`exam_sheet_…pdf`, `grading_key_…`), or all specs as text in [desktop-tasks.md](desktop-tasks.md) |
+| **how the code is written** (renamed controls, named handlers, `+` for text, if/else, no LINQ) | [CODE_STYLE.md](CODE_STYLE.md) |
+| the **exact requirements / grading key** of a past task | the task's folder (`exam_sheet_…pdf`, `grading_key_…`); the rules every key checks are in [1_EXAM_TASKS](1_EXAM_TASKS/README.md#rules-in-every-desktop-grading-key) |
 
 | Folder | What's inside |
 |---|---|
 | [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md) | empty Desktop / Console / Tests projects; `nowy-projekt` copies them for you |
 | [1_EXAM_TASKS](1_EXAM_TASKS/README.md) | the 6 official tasks: project + sheet(s) + key + materials + README |
-| [3_COMPONENTS](3_COMPONENTS/README.md) | **the component library**: 76 pieces of code in 9 topic files, each with the control names it needs; `BlocksDemo` runs them |
+| [2_PRACTICE](2_PRACTICE/README.md) | 5 practice apps (the mobile tasks done in WinForms) |
+| [3_COMPONENTS](3_COMPONENTS/README.md) | **the component library**: 75 pieces of code in 9 topic files, each with the control names it needs; `BlocksDemo` runs them |
 | [4_TOOLS](4_TOOLS/README.md) | start-the-exam and packing scripts, VS snippets |
 | [9_SELF_TESTS](9_SELF_TESTS/README.md) | the toolbox's own tests; ignore at the exam |
 
 `inf04-desktop.sln` opens every project in Visual Studio at once.
+
+## How names work
+
+Every name says **what** is inside first, so a folder listing reads like a table of contents. The same patterns are used in `C--`, `inf04-react` and `inf04-mobile`.
+
+| Where | Pattern | Example | Read it as |
+|---|---|---|---|
+| exam task folder | `<category>_<topic>__<YYYY-MM>_task<N>` | `file_music_albums__2024-06_task2` | a file task, exam session June 2024, task 2 (= INF.04-**02**-**24.06**-SG) |
+| sheet / key in a task folder | `exam_sheet_<YYYY-MM>_task<N>_<SG/SD/AG>.pdf`, `grading_key_….pdf/.xlsx` | `exam_sheet_2023-01_task1_AG.pdf` | sheet INF.04-01-23.01-AG (SG = main session, SD = extra date, AG = adapted version) |
+| practice app | `<NN>_<topic>/<ProjectName>` | `03_dice_game/GraWKosci` | 3rd practice app, project GraWKosci |
+| component file | `<NN>_<topic>.cs`, the blocks inside have IDs | `01_controls.cs` → `CTRL-05` | controls, block 5 |
+| snippet | the ID without the dash | `ctrl05` + Tab Tab | CTRL-05 |
+
+Exam task categories: `form_` (a form with messages), `file_` (data from a file), `slider_`, `string_`.
+Names stay as they are where the exam or Visual Studio decides them: the project names (`MojeDzwieki`, `Szyfrowanie`), `Form1.cs`, the files given with the sheet (`Data.txt`), the folders the sheet names (`desktopowa`, `konsolowa`, `testy`).
 
 ## Past desktop tasks
 
@@ -41,6 +59,8 @@ The desktop part of my INF.04 toolbox (siblings: `C--` console, `inf04-mobile` A
 ---
 
 ## Exam day – steps
+Write the code the way [CODE_STYLE.md](CODE_STYLE.md) shows: renamed controls, a named handler for every event, `+` for text, `if / else`.
+
 1. **Read the sheet** and write down:
    - the folder names (`desktop` / `desktopowa`, `konsola` / `konsolowa`, `testy`);
    - the window title;
@@ -94,5 +114,47 @@ The desktop part of my INF.04 toolbox (siblings: `C--` console, `inf04-mobile` A
 - **MessageBox text** must match the sheet exactly, including Polish letters. Copy it from the PDF.
 - **Comments in `Form1.Designer.cs` disappear** when the designer saves. Put notes in `Form1.cs`.
 - **.NET version**: the exam PC may have .NET 8 or 6. `nowy-projekt` adapts the project automatically; when copying a project by hand, change `<TargetFramework>` in the .csproj.
-- **Unit tests without internet**: use the package versions from `C:\Program Files (x86)\Microsoft SDKs\NuGetPackages` (TEST-04).
+- **Unit tests without internet**: use the package versions from `C:\Program Files (x86)\Microsoft SDKs\NuGetPackages` (TEST-03).
 - **Forgot your number in the title** → it is checked in every key. Look at the title bar in the screenshot.
+
+## Sheet phrase → component
+
+Found a phrase in the sheet? Open the component next to it.
+
+<!-- PHRASES START (generated by 4_TOOLS/gen-snippets.mjs: edit the list there) -->
+| The sheet says… | Component |
+|---|---|
+| "Okno o nazwie … numer zdającego" (title = Text in the designer; nowy-projekt sets it) | [LOOK-06](3_COMPONENTS/06_images_look.cs#L98) |
+| "pole edycyjne poprzedzone etykietą" | [CTRL-01](3_COMPONENTS/01_controls.cs#L11) |
+| "pole wyboru", "domyślnie zaznaczone" | [CTRL-03](3_COMPONENTS/01_controls.cs#L26) |
+| "pola radio", "grupa", "jednocześnie jedno pole" | [CTRL-04](3_COMPONENTS/01_controls.cs#L32) |
+| "lista rozwijalna z elementami" | [CTRL-05](3_COMPONENTS/01_controls.cs#L48) |
+| "suwak", "zakres wartości od 0 do 255" | [CTRL-06](3_COMPONENTS/01_controls.cs#L67) |
+| "pole … nieaktywne gdy zaznaczone" | [CTRL-09](3_COMPONENTS/01_controls.cs#L103) |
+| "pole edycyjne wielowierszowe", "zawijanie wierszy" | [CTRL-10](3_COMPONENTS/01_controls.cs#L110) |
+| "po załadowaniu okna" | [EVT-01](3_COMPONENTS/02_events.cs#L10) |
+| "po opuszczeniu pola edycyjnego" | [EVT-02](3_COMPONENTS/02_events.cs#L17) |
+| "zmiana położenia suwaków" (one handler) | [EVT-03](3_COMPONENTS/02_events.cs#L24) |
+| "co sekundę", "odliczanie", "zegar" | [EVT-06](3_COMPONENTS/02_events.cs#L47) |
+| "wyświetlany jest komunikat" | [MSG-01](3_COMPONENTS/03_messages_validation.cs#L9) [MSG-04](3_COMPONENTS/03_messages_validation.cs#L36) |
+| "Jeżeli nie wpisano … komunikat Wprowadź dane" | [VAL-01](3_COMPONENTS/03_messages_validation.cs#L45) |
+| "kod składa się z 5 cyfr", "liczba cyfr" | [VAL-02](3_COMPONENTS/03_messages_validation.cs#L58) [VAL-03](3_COMPONENTS/03_messages_validation.cs#L76) |
+| "nie została wpisana wartość liczbowa całkowita" | [VAL-04](3_COMPONENTS/03_messages_validation.cs#L89) |
+| "szyfr Cezara", "klucz" | [STR-01](3_COMPONENTS/04_strings_random.cs#L9) [STR-02](3_COMPONENTS/04_strings_random.cs#L32) |
+| "losowo", "generowanie hasła" | [STR-06](3_COMPONENTS/04_strings_random.cs#L94) [STR-07](3_COMPONENTS/04_strings_random.cs#L102) |
+| "rzut kostką", "wylosuj" | [STR-08](3_COMPONENTS/04_strings_random.cs#L137) [COLL-07](3_COMPONENTS/07_collections_classes.cs#L120) |
+| "wczytuje dane z pliku", "rekord" | [FILE-01](3_COMPONENTS/05_files.cs#L10) [FILE-02](3_COMPONENTS/05_files.cs#L38) [COLL-01](3_COMPONENTS/07_collections_classes.cs#L7) |
+| "okno dialogowe do zapisu pliku" | [FILE-03](3_COMPONENTS/05_files.cs#L54) |
+| "pliki obrazów zapisane w zasobach" | [IMG-01](3_COMPONENTS/06_images_look.cs#L10) |
+| "nazwa pliku graficznego utworzona na podstawie numeru" | [IMG-02](3_COMPONENTS/06_images_look.cs#L19) |
+| "obrazy mają tę samą wysokość" | [IMG-03](3_COMPONENTS/06_images_look.cs#L30) |
+| "przyciski wypełnione grafiką" | [IMG-04](3_COMPONENTS/06_images_look.cs#L37) |
+| "tło koloru …", "kolor czcionki" | [LOOK-01](3_COMPONENTS/06_images_look.cs#L46) [LOOK-02](3_COMPONENTS/06_images_look.cs#L57) |
+| "czcionka pogrubiona / pochylona, rozmiar" | [LOOK-03](3_COMPONENTS/06_images_look.cs#L64) |
+| "kolor odpowiadający wartościom RGB" | [LOOK-04](3_COMPONENTS/06_images_look.cs#L72) |
+| "obramowanie, rogi zaokrąglone" | [LOOK-05](3_COMPONENTS/06_images_look.cs#L79) |
+| "poprzedni / następny album", "gdy pierwszy → ostatni" | [COLL-03](3_COMPONENTS/07_collections_classes.cs#L34) |
+| "zwiększona o jeden liczba pobrań" | [COLL-04](3_COMPONENTS/07_collections_classes.cs#L72) |
+| "testy jednostkowe", "asercja" | [TEST-01](3_COMPONENTS/08_unit_tests.cs#L11) [TEST-02](3_COMPONENTS/08_unit_tests.cs#L46) [TEST-03](3_COMPONENTS/08_unit_tests.cs#L69) |
+| "nagłówek funkcji / klasy" (dokumentacja) | [DOC-01](3_COMPONENTS/09_documentation.cs#L9) [DOC-02](3_COMPONENTS/09_documentation.cs#L34) |
+<!-- PHRASES END -->

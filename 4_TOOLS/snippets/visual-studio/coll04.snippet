@@ -2,33 +2,17 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>COLL-04 statistics with one loop: count, sum, average, oldest</Title>
+      <Title>COLL-04 change a field of the current object (+1 downloads) - stays in the list</Title>
       <Shortcut>coll04</Shortcut>
-      <Description>statistics with one loop: count, sum, average, oldest | needs: + paste COLL-07 (07_collections_classes.cs)</Description>
+      <Description>change a field of the current object (+1 downloads) - stays in the list | needs: + paste COLL-03, COLL-01 (07_collections_classes.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private string Statystyki(List<Osoba> osoby)
+      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonPobierz_Click(object sender, EventArgs e)
 {
-    int dorosli = 0;
-    int sumaLat = 0;
-    Osoba najstarsza = osoby[0];
-    foreach (Osoba osoba in osoby)
-    {
-        if (osoba.Wiek >= 18)
-        {
-            dorosli++;
-        }
-        sumaLat += osoba.Wiek;
-        if (osoba.Wiek > najstarsza.Wiek)
-        {
-            najstarsza = osoba;
-        }
-    }
-    double sredniWiek = (double)sumaLat / osoby.Count;
-    return "dorośli: " + dorosli + ", suma lat: " + sumaLat + ", średnio: " + sredniWiek.ToString("0.0")
-         + ", najstarsza: " + najstarsza.Imie;
+    albumy[aktualny].LiczbaPobran++;
+    PokazAlbum();
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

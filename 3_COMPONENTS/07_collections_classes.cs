@@ -14,7 +14,7 @@ public class Album
     public int LiczbaPobran;     // int = 32-bit (max 2 147 483 647); long for bigger numbers
 }
 
-//@ COLL-07 | simple record class with a constructor | -
+//@ COLL-02 | simple record class with a constructor | -
 public class Osoba
 {
     public string Imie;
@@ -31,7 +31,7 @@ public class Osoba
 
 public class Demo07Collections : DemoForm
 {
-    //@ COLL-02 | current item with prev / next and wrap-around (24.06 «  »: first <-> last) | -
+    //@ COLL-03 | current item with prev / next and wrap-around (24.06 «  »: first <-> last) | -
     private List<Album> albumy = new List<Album>();
     private int aktualny = 0;
 
@@ -69,14 +69,14 @@ public class Demo07Collections : DemoForm
         PokazAlbum();
     }
 
-    //@ COLL-03 | change a field of the current object (+1 downloads) - stays in the list | -
+    //@ COLL-04 | change a field of the current object (+1 downloads) - stays in the list | -
     private void buttonPobierz_Click(object sender, EventArgs e)
     {
         albumy[aktualny].LiczbaPobran++;
         PokazAlbum();
     }
 
-    //@ COLL-04 | statistics with one loop: count, sum, average, oldest | -
+    //@ COLL-05 | statistics with one loop: count, sum, average, oldest | -
     private string Statystyki(List<Osoba> osoby)
     {
         int dorosli = 0;
@@ -99,7 +99,7 @@ public class Demo07Collections : DemoForm
              + ", najstarsza: " + najstarsza.Imie;
     }
 
-    //@ COLL-05 | show a list in a ListBox (one line of text per object) and react to selection | -
+    //@ COLL-06 | show a list in a ListBox (one line of text per object) and react to selection | -
     private void WypelnijListe(List<Osoba> osoby)
     {
         listBoxOsoby.Items.Clear();
@@ -117,9 +117,8 @@ public class Demo07Collections : DemoForm
         }
     }
 
-    //@ COLL-06 | array of 5 numbers filled in a loop (5 dice) + sum | -
-    private static Random losowanie = new Random();
-    private int[] oczka = new int[5];
+    //@ COLL-07 | array of 5 numbers filled in a loop (5 dice) + sum | -
+    private int[] oczka = new int[5];       // losowanie = the one Random field of the form (STR-06)
 
     private int RzucKoscmi()
     {
@@ -152,6 +151,7 @@ public class Demo07Collections : DemoForm
     }
 
     // ===================== demo UI (viewer only, not a block) =====================
+    private static Random losowanie = new Random();
     private Label labelWykonawca = Lbl("", 150);
     private Label labelTytul = Lbl("", 150);
     private Label labelLiczbaUtworow = Lbl("", 90);
@@ -171,11 +171,11 @@ public class Demo07Collections : DemoForm
         albumy.Add(new Album { Wykonawca = "Wilki", Tytul = "\"wilki\"", LiczbaUtworow = 12, Rok = 1992, LiczbaPobran = 4000230 });
         albumy.Add(new Album { Wykonawca = "Faith No More", Tytul = "\"Angel Dust\"", LiczbaUtworow = 14, Rok = 1992, LiczbaPobran = 1506404300 });
         listBoxOsoby.SelectedIndexChanged += listBoxOsoby_SelectedIndexChanged;
-        Row("COLL-02 / COLL-03", Btn("«", buttonPoprzedni_Click), Btn("»", buttonNastepny_Click), Btn("Pobierz +1", buttonPobierz_Click));
+        Row("COLL-03 / COLL-04", Btn("«", buttonPoprzedni_Click), Btn("»", buttonNastepny_Click), Btn("Pobierz +1", buttonPobierz_Click));
         Row("", labelWykonawca, labelTytul, labelLiczbaUtworow, labelRok, labelLiczbaPobran);
-        Row("COLL-04 one loop", Btn("Statystyki", (s, e) => labelStat.Text = Statystyki(osobyDemo)), labelStat);
-        Row("COLL-05 ListBox", listBoxOsoby, labelWybrana);
-        Row("COLL-06 / COLL-08", Btn("Rzuć 5 kośćmi", (s, e) => labelStat.Text = "suma: " + RzucKoscmi() + " (" + string.Join(" ", oczka) + ")  " + PoliczWystapienia(oczka)));
+        Row("COLL-05 one loop", Btn("Statystyki", (s, e) => labelStat.Text = Statystyki(osobyDemo)), labelStat);
+        Row("COLL-06 ListBox", listBoxOsoby, labelWybrana);
+        Row("COLL-07 / COLL-08", Btn("Rzuć 5 kośćmi", (s, e) => labelStat.Text = "suma: " + RzucKoscmi() + " (" + string.Join(" ", oczka) + ")  " + PoliczWystapienia(oczka)));
         WypelnijListe(osobyDemo);
         PokazAlbum();
     }

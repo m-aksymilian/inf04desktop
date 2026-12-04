@@ -97,14 +97,28 @@ public class Demo05Files : DemoForm
 
     public Demo05Files() : base("05 files")
     {
-        Row("FILE-01 dane/albumy.txt (24.06 format)", Btn("Wczytaj albumy", (s, e) =>
-            textBoxTrescPliku.Text = string.Join(Environment.NewLine,
-                WczytajAlbumy(SciezkaDanych(Path.Combine("dane", "albumy.txt"))).Select(a => $"{a.Wykonawca} - {a.Tytul} ({a.Rok}) {a.LiczbaPobran}"))));
-        Row("FILE-02 dane/osoby.csv", Btn("Wczytaj osoby", (s, e) =>
-            textBoxTrescPliku.Text = string.Join(Environment.NewLine,
-                WczytajOsoby(SciezkaDanych(Path.Combine("dane", "osoby.csv"))).Select(o => $"{o.Imie} {o.Nazwisko}, {o.Wiek}"))));
+        Row("FILE-01 dane/albumy.txt (24.06 format)", Btn("Wczytaj albumy", buttonWczytajAlbumy_Click));
+        Row("FILE-02 dane/osoby.csv", Btn("Wczytaj osoby", buttonWczytajOsoby_Click));
         Row("FILE-03 / FILE-04", Btn("Zapisz...", buttonZapiszPlik_Click), Btn("Otwórz...", buttonOtworzPlik_Click));
         Row("FILE-05", Btn("Dopisz do log.txt", (s, e) => { DopiszLinie(Path.Combine(Path.GetTempPath(), "inf04_log.txt"), DateTime.Now.ToString()); textBoxTrescPliku.Text = File.ReadAllText(Path.Combine(Path.GetTempPath(), "inf04_log.txt")); }));
         Row("content", textBoxTrescPliku);
+    }
+
+    private void buttonWczytajAlbumy_Click(object sender, EventArgs e)
+    {
+        textBoxTrescPliku.Text = "";
+        foreach (Album album in WczytajAlbumy(SciezkaDanych(Path.Combine("dane", "albumy.txt"))))
+        {
+            textBoxTrescPliku.AppendText(album.Wykonawca + " - " + album.Tytul + " (" + album.Rok + ") " + album.LiczbaPobran + Environment.NewLine);
+        }
+    }
+
+    private void buttonWczytajOsoby_Click(object sender, EventArgs e)
+    {
+        textBoxTrescPliku.Text = "";
+        foreach (Osoba osoba in WczytajOsoby(SciezkaDanych(Path.Combine("dane", "osoby.csv"))))
+        {
+            textBoxTrescPliku.AppendText(osoba.Imie + " " + osoba.Nazwisko + ", " + osoba.Wiek + Environment.NewLine);
+        }
     }
 }

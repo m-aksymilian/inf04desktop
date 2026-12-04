@@ -39,4 +39,4 @@ The sheet's desktop part says "Dane.txt", but the file in the archive is **Data.
 Start · after » · « from the first album (→ last) · after Pobierz, then away and back.
 
 ## Blocks used
-FILE-01 (records from a file), COLL-01 (class + List), COLL-02 (index with wrap-around), EVT-01 (Load), IMG-01 (resources: button images), LOOK-02/03 (hex colour, font size/italic/bold).
+FILE-01 (records from a file), COLL-01 (class + List), COLL-03 (index with wrap-around), EVT-01 (Load), IMG-01 (resources: button images), LOOK-02/03 (hex colour, font size/italic/bold).

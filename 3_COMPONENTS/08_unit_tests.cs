@@ -66,7 +66,7 @@ public class InneAsercjeTests
     }
 }
 
-//@ TEST-04 | test project file that restores OFFLINE (versions shipped with Visual Studio 2022) | -
+//@ TEST-03 | test project file that restores OFFLINE (versions shipped with Visual Studio 2022) | -
 // <Project Sdk="Microsoft.NET.Sdk">
 //   <PropertyGroup>
 //     <TargetFramework>net9.0</TargetFramework>   <!-- the same as the tested project (net8.0 on an older PC) -->

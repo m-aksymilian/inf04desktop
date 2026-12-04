@@ -112,6 +112,7 @@
       "private void trackBarWartosc_ValueChanged(object sender, EventArgs e)",
       "{",
       "    // designer: Minimum = 0, Maximum = 255, Value = 255, TickFrequency = 15",
+      "    // Maximum changed from code to less than Value? Value drops too, but WITHOUT ValueChanged: refresh the label yourself",
       "    labelWartosc.Text = trackBarWartosc.Value.ToString();",
       "}"
     ]
@@ -1236,17 +1237,18 @@
       "private void labelRamka_Paint(object sender, PaintEventArgs e)",
       "{",
       "    Pen pioro = new Pen(Color.AntiqueWhite, 2);",
-      "    int r = 10;                          // promień zaokrąglenia",
-      "    int w = labelRamka.Width - 2;",
-      "    int h = labelRamka.Height - 2;",
-      "    e.Graphics.DrawArc(pioro, 1, 1, 2 * r, 2 * r, 180, 90);                  // lewy górny róg",
-      "    e.Graphics.DrawArc(pioro, w - 2 * r, 1, 2 * r, 2 * r, 270, 90);          // prawy górny",
-      "    e.Graphics.DrawArc(pioro, w - 2 * r, h - 2 * r, 2 * r, 2 * r, 0, 90);    // prawy dolny",
-      "    e.Graphics.DrawArc(pioro, 1, h - 2 * r, 2 * r, 2 * r, 90, 90);          // lewy dolny",
-      "    e.Graphics.DrawLine(pioro, 1 + r, 1, w - r, 1);                         // góra",
-      "    e.Graphics.DrawLine(pioro, 1 + r, h, w - r, h);                         // dół",
-      "    e.Graphics.DrawLine(pioro, 1, 1 + r, 1, h - r);                         // lewa",
-      "    e.Graphics.DrawLine(pioro, w, 1 + r, w, h - r);                         // prawa",
+      "    int promien = 10;                         // promień zaokrąglenia rogów",
+      "    int srednica = 2 * promien;",
+      "    int prawa = labelRamka.Width - 2;         // współrzędna prawej krawędzi",
+      "    int dol = labelRamka.Height - 2;          // współrzędna dolnej krawędzi",
+      "    e.Graphics.DrawArc(pioro, 1, 1, srednica, srednica, 180, 90);                                // lewy górny róg",
+      "    e.Graphics.DrawArc(pioro, prawa - srednica, 1, srednica, srednica, 270, 90);                 // prawy górny",
+      "    e.Graphics.DrawArc(pioro, prawa - srednica, dol - srednica, srednica, srednica, 0, 90);      // prawy dolny",
+      "    e.Graphics.DrawArc(pioro, 1, dol - srednica, srednica, srednica, 90, 90);                    // lewy dolny",
+      "    e.Graphics.DrawLine(pioro, 1 + promien, 1, prawa - promien, 1);                              // góra",
+      "    e.Graphics.DrawLine(pioro, 1 + promien, dol, prawa - promien, dol);                          // dół",
+      "    e.Graphics.DrawLine(pioro, 1, 1 + promien, 1, dol - promien);                                // lewa",
+      "    e.Graphics.DrawLine(pioro, prawa, 1 + promien, prawa, dol - promien);                        // prawa",
       "    // a plain (square) border needs no code: BorderStyle = FixedSingle",
       "}"
     ]
@@ -1309,11 +1311,11 @@
       "}"
     ]
   },
-  "COLL-07 simple record class with a constructor": {
+  "COLL-02 simple record class with a constructor": {
     "scope": "csharp",
     "prefix": [
-      "coll07",
-      "COLL-07"
+      "coll02",
+      "COLL-02"
     ],
     "description": "simple record class with a constructor | needs: - (07_collections_classes.cs)",
     "body": [
@@ -1332,11 +1334,11 @@
       "}"
     ]
   },
-  "COLL-02 current item with prev / next and wrap-around (24.06 «  »: first <-> last)": {
+  "COLL-03 current item with prev / next and wrap-around (24.06 «  »: first <-> last)": {
     "scope": "csharp",
     "prefix": [
-      "coll02",
-      "COLL-02"
+      "coll03",
+      "COLL-03"
     ],
     "description": "current item with prev / next and wrap-around (24.06 «  »: first <-> last) | needs: Label labelWykonawca, Label labelTytul, Label labelLiczbaUtworow, Label labelRok, Label labelLiczbaPobran + paste COLL-01 (07_collections_classes.cs)",
     "body": [
@@ -1379,13 +1381,13 @@
       "}"
     ]
   },
-  "COLL-03 change a field of the current object (+1 downloads) - stays in the list": {
+  "COLL-04 change a field of the current object (+1 downloads) - stays in the list": {
     "scope": "csharp",
     "prefix": [
-      "coll03",
-      "COLL-03"
+      "coll04",
+      "COLL-04"
     ],
-    "description": "change a field of the current object (+1 downloads) - stays in the list | needs: + paste COLL-01, COLL-02 (07_collections_classes.cs)",
+    "description": "change a field of the current object (+1 downloads) - stays in the list | needs: + paste COLL-03, COLL-01 (07_collections_classes.cs)",
     "body": [
       "private void buttonPobierz_Click(object sender, EventArgs e)",
       "{",
@@ -1394,13 +1396,13 @@
       "}"
     ]
   },
-  "COLL-04 statistics with one loop: count, sum, average, oldest": {
+  "COLL-05 statistics with one loop: count, sum, average, oldest": {
     "scope": "csharp",
     "prefix": [
-      "coll04",
-      "COLL-04"
+      "coll05",
+      "COLL-05"
     ],
-    "description": "statistics with one loop: count, sum, average, oldest | needs: + paste COLL-07 (07_collections_classes.cs)",
+    "description": "statistics with one loop: count, sum, average, oldest | needs: + paste COLL-02 (07_collections_classes.cs)",
     "body": [
       "private string Statystyki(List<Osoba> osoby)",
       "{",
@@ -1425,13 +1427,13 @@
       "}"
     ]
   },
-  "COLL-05 show a list in a ListBox (one line of text per object) and react to selection": {
+  "COLL-06 show a list in a ListBox (one line of text per object) and react to selection": {
     "scope": "csharp",
     "prefix": [
-      "coll05",
-      "COLL-05"
+      "coll06",
+      "COLL-06"
     ],
-    "description": "show a list in a ListBox (one line of text per object) and react to selection | needs: ListBox listBoxOsoby, Label labelWybrana + paste COLL-07 (07_collections_classes.cs)",
+    "description": "show a list in a ListBox (one line of text per object) and react to selection | needs: ListBox listBoxOsoby, Label labelWybrana + paste COLL-02 (07_collections_classes.cs)",
     "body": [
       "// potrzebne kontrolki (Name): ListBox listBoxOsoby, Label labelWybrana",
       "private void WypelnijListe(List<Osoba> osoby)",
@@ -1452,16 +1454,15 @@
       "}"
     ]
   },
-  "COLL-06 array of 5 numbers filled in a loop (5 dice) + sum": {
+  "COLL-07 array of 5 numbers filled in a loop (5 dice) + sum": {
     "scope": "csharp",
     "prefix": [
-      "coll06",
-      "COLL-06"
+      "coll07",
+      "COLL-07"
     ],
-    "description": "array of 5 numbers filled in a loop (5 dice) + sum | needs: - (07_collections_classes.cs)",
+    "description": "array of 5 numbers filled in a loop (5 dice) + sum | needs: + paste STR-06 (07_collections_classes.cs)",
     "body": [
-      "private static Random losowanie = new Random();",
-      "private int[] oczka = new int[5];",
+      "private int[] oczka = new int[5];       // losowanie = the one Random field of the form (STR-06)",
       "",
       "private int RzucKoscmi()",
       "{",
@@ -1576,11 +1577,11 @@
       "}"
     ]
   },
-  "TEST-04 test project file that restores OFFLINE (versions shipped with Visual Studio 2022)": {
+  "TEST-03 test project file that restores OFFLINE (versions shipped with Visual Studio 2022)": {
     "scope": "csharp",
     "prefix": [
-      "test04",
-      "TEST-04"
+      "test03",
+      "TEST-03"
     ],
     "description": "test project file that restores OFFLINE (versions shipped with Visual Studio 2022) | needs: - (08_unit_tests.cs)",
     "body": [

@@ -19,6 +19,11 @@ static class Program
         Run("04 moje dzwieki", Test04);
         Run("05 wzornik rgb", Test05);
         Run("06 szyfrowanie", Test06);
+        Run("practice 01 rejestracja konta", TestPractice01);
+        Run("practice 02 wizyta u weterynarza", TestPractice02);
+        Run("practice 03 gra w kosci", TestPractice03);
+        Run("practice 04 quiz", TestPractice04);
+        Run("practice 05 notatki", TestPractice05);
         Run("building blocks", TestBlocks);
 
         Console.ForegroundColor = Failed == 0 ? ConsoleColor.Green : ConsoleColor.Red;
@@ -39,6 +44,147 @@ static class Program
         {
             Check(false, "exception: " + ex);
         }
+    }
+
+    // ------------------------------------------------------------------ 2_PRACTICE
+    static void TestPractice01()
+    {
+        var f = Open<RejestracjaKonta.Form1>();
+        var email = Get<TextBox>(f, "textBoxEmail");
+        var haslo = Get<TextBox>(f, "textBoxHaslo");
+        var powtorz = Get<TextBox>(f, "textBoxPowtorzHaslo");
+        var komunikat = Get<Label>(f, "labelKomunikat");
+        var zatwierdz = Get<Button>(f, "buttonZatwierdz");
+        Eq("Autor: 00000000000", komunikat.Text, "start message");
+        Eq('*', haslo.PasswordChar, "password hidden");
+        Shot(f, "p01_start");
+
+        email.Text = "jan.kowalski";
+        Click(zatwierdz);
+        Eq("Nieprawidłowy adres e-mail", komunikat.Text, "no @");
+
+        email.Text = "jan@poczta.pl";
+        haslo.Text = "abc";
+        powtorz.Text = "abd";
+        Click(zatwierdz);
+        Eq("Hasła się różnią", komunikat.Text, "different passwords");
+
+        powtorz.Text = "abc";
+        Click(zatwierdz);
+        Eq("Witaj jan@poczta.pl", komunikat.Text, "greeting");
+        Shot(f, "p01_witaj");
+        f.Close();
+    }
+
+    static void TestPractice02()
+    {
+        var f = Open<WizytaWeterynarz.Form1>();
+        var gatunek = Get<ListBox>(f, "listBoxGatunek");
+        var wiek = Get<TrackBar>(f, "trackBarWiek");
+        var wartosc = Get<Label>(f, "labelWartoscWieku");
+        Eq(3, gatunek.Items.Count, "3 species");
+        Eq("0", wartosc.Text, "age label 0");
+        Shot(f, "p02_start");
+
+        gatunek.SelectedIndex = 0;
+        Eq(18, wiek.Maximum, "Pies -> max 18");
+        wiek.Value = 15;
+        Eq("15", wartosc.Text, "label follows the slider");
+        gatunek.SelectedIndex = 2;
+        Eq(9, wiek.Maximum, "Świnka morska -> max 9");
+        Eq("9", wartosc.Text, "age lowered to the new maximum");
+        gatunek.SelectedIndex = 1;
+        Eq(20, wiek.Maximum, "Kot -> max 20");
+
+        Get<TextBox>(f, "textBoxWlasciciel").Text = "Jan Kowalski";
+        wiek.Value = 4;
+        Get<TextBox>(f, "textBoxCelWizyty").Text = "szczepienie";
+        Get<DateTimePicker>(f, "dateTimePickerCzas").Value = new DateTime(2026, 1, 1, 16, 30, 0);
+        Shot(f, "p02_dane");
+        Eq("Jan Kowalski, Kot, 4, szczepienie, 16:30", OneMessage(() => Click(Get<Button>(f, "buttonOK"))), "summary message");
+        f.Close();
+    }
+
+    static void TestPractice03()
+    {
+        var f = Open<GraWKosci.Form1>();
+        var wynik = Get<Label>(f, "labelWynik");
+        var rzut = Get<Button>(f, "buttonRzut");
+        var kosci = new[] { "pictureBoxKosc1", "pictureBoxKosc2", "pictureBoxKosc3", "pictureBoxKosc4", "pictureBoxKosc5" }
+            .Select(n => Get<PictureBox>(f, n)).ToArray();
+        Eq("0", wynik.Text, "start sum 0");
+        Check(kosci.All(k => k.Image != null), "kosc0 image on every die");
+        Shot(f, "p03_start");
+
+        Click(rzut);
+        var oczka = (int[])Field(f, "oczka");
+        Check(oczka.All(o => o >= 1 && o <= 6), "every die 1..6 after RZUT");
+        Eq(oczka.Sum().ToString(), wynik.Text, "label = sum of dots");
+
+        Raise(kosci[0], "OnClick");
+        Eq(Color.Gray, kosci[0].BackColor, "clicked die is grey (kept)");
+        int zatrzymana = oczka[0];
+        bool zostala = true;
+        for (int i = 0; i < 20; i++)
+        {
+            Click(rzut);
+            zostala = zostala && ((int[])Field(f, "oczka"))[0] == zatrzymana;
+        }
+        Check(zostala, "kept die does not change on RZUT");
+        Shot(f, "p03_zatrzymana");
+        Raise(kosci[0], "OnClick");
+        Eq(Color.Transparent, kosci[0].BackColor, "second click: takes part again");
+        f.Close();
+    }
+
+    static void TestPractice04()
+    {
+        var f = Open<Quiz.Form1>();
+        var pytanie = Get<Label>(f, "labelPytanie");
+        var odp1 = Get<RadioButton>(f, "radioButtonOdpowiedz1");
+        var odp2 = Get<RadioButton>(f, "radioButtonOdpowiedz2");
+        var odp3 = Get<RadioButton>(f, "radioButtonOdpowiedz3");
+        var dalej = Get<Button>(f, "buttonDalej");
+        var punkty = Get<Label>(f, "labelPunkty");
+        Eq("Które to schronisko?", pytanie.Text, "question 1");
+        Check(Get<PictureBox>(f, "pictureBoxObraz").Image != null, "image of question 1");
+        Shot(f, "p04_start");
+
+        odp2.Checked = true;                         // Na Wielkiej Raczy. = correct
+        Click(dalej);
+        Eq("Punkty: 1", punkty.Text, "correct answer = 1 point");
+        Eq("Zwierzę na zdjęciu to", pytanie.Text, "question 2");
+        Check(!odp1.Checked && !odp2.Checked && !odp3.Checked, "radios cleared");
+
+        odp3.Checked = true;                         // kozica. = wrong
+        Click(dalej);
+        Eq("Punkty: 1", punkty.Text, "wrong answer = no point");
+        odp3.Checked = true;                         // Tatry. = correct
+        Click(dalej);
+        Eq("Punkty: 2", punkty.Text, "2 points");
+        Eq("Które to schronisko?", pytanie.Text, "after the last question: the first again");
+        Shot(f, "p04_od_nowa");
+        f.Close();
+    }
+
+    static void TestPractice05()
+    {
+        var f = Open<Notatki.Form1>();
+        var lista = Get<ListBox>(f, "listBoxNotatki");
+        var tytul = Get<TextBox>(f, "textBoxTytul");
+        var tresc = Get<TextBox>(f, "textBoxTresc");
+        Eq(1, lista.Items.Count, "one note at start");
+        Eq("Zakupy: Chleb, mleko, masło", lista.Items[0].ToString(), "start note text");
+        Shot(f, "p05_start");
+
+        tytul.Text = "Egzamin";
+        tresc.Text = "INF.04 w czerwcu";
+        Click(Get<Button>(f, "buttonDodaj"));
+        Eq(2, lista.Items.Count, "DODAJ appends");
+        Eq("Egzamin: INF.04 w czerwcu", lista.Items[1].ToString(), "new note at the end");
+        Check(tytul.Text == "" && tresc.Text == "", "fields cleared");
+        Shot(f, "p05_dodana");
+        f.Close();
     }
 
     // ------------------------------------------------------------------ blocks
