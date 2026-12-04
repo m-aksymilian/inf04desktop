@@ -30,6 +30,42 @@ foreach ($p in $projekty) {
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
 }
 foreach ($s in $rozwiazania) { Copy-Item $s.FullName $staging }
+
+# a project / solution that points to a project in ANOTHER exam folder (testy -> konsolowa):
+# copy that project into the zip too and point the reference at the copy, so the zip builds on its own
+$oryginaly = @{}                       # project folder name in the zip -> where it really is
+foreach ($p in $projekty) { $oryginaly[$p.Name] = $p.FullName }
+$doSprawdzenia = New-Object System.Collections.Queue
+foreach ($plik in @(Get-ChildItem $staging -Recurse -File -Include *.csproj, *.sln)) { $doSprawdzenia.Enqueue($plik.FullName) }
+while ($doSprawdzenia.Count -gt 0) {
+    $plik = $doSprawdzenia.Dequeue()
+    $tekst = [IO.File]::ReadAllText($plik)
+    if ($plik.EndsWith('.sln')) {
+        $bazaOryginalu = $Folder
+        $wzorzec = '"(\.\.\\[^"]+\.csproj)"'
+        $przedrostek = ''
+    } else {
+        $bazaOryginalu = $oryginaly[(Split-Path (Split-Path $plik -Parent) -Leaf)]
+        $wzorzec = 'ProjectReference Include="([^"]+)"'
+        $przedrostek = '..\'
+    }
+    $zmieniony = $tekst
+    foreach ($m in [regex]::Matches($tekst, $wzorzec)) {
+        $odwolanie = $m.Groups[1].Value
+        $pelna = [IO.Path]::GetFullPath((Join-Path $bazaOryginalu $odwolanie))
+        $katalog = Split-Path $pelna -Parent
+        $nazwa = Split-Path $katalog -Leaf
+        if (-not $oryginaly.ContainsKey($nazwa)) {
+            # the project is outside this exam folder: copy it in and check its own references too
+            robocopy $katalog (Join-Path $staging $nazwa) /E /XD bin obj .vs TestResults /NFL /NDL /NJH /NJS /NP | Out-Null
+            if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
+            $oryginaly[$nazwa] = $katalog
+            $doSprawdzenia.Enqueue((Join-Path (Join-Path $staging $nazwa) (Split-Path $pelna -Leaf)))
+        }
+        $zmieniony = $zmieniony.Replace($odwolanie, $przedrostek + $nazwa + '\' + (Split-Path $pelna -Leaf))
+    }
+    if ($zmieniony -ne $tekst) { [IO.File]::WriteAllText($plik, $zmieniony, (New-Object Text.UTF8Encoding $true)) }
+}
 $oczekiwane = @(Get-ChildItem $staging -Recurse -File -Force).Count
 $zipPath = Join-Path $Folder $Zip
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
