@@ -2,28 +2,29 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>COLL-08 Dictionary: count occurrences / look up by key</Title>
+      <Title>COLL-08 count how many times each number appears (array of counters)</Title>
       <Shortcut>coll08</Shortcut>
-      <Description>Dictionary: count occurrences / look up by key | needs: - (07_collections_classes.cs)</Description>
+      <Description>count how many times each number appears (array of counters) | needs: - (07_collections_classes.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[private string PoliczWystapienia(int[] liczby)
 {
-    Dictionary<int, int> ile = new Dictionary<int, int>();
+    int[] ile = new int[7];                // ile[3] = how many times 3 appeared (numbers 1..6)
     foreach (int liczba in liczby)
     {
-        if (ile.ContainsKey(liczba))
+        ile[liczba]++;
+    }
+    string wynik = "";
+    for (int wartosc = 1; wartosc <= 6; wartosc++)
+    {
+        if (ile[wartosc] > 0)
         {
-            ile[liczba]++;
-        }
-        else
-        {
-            ile[liczba] = 1;
+            wynik += wartosc + "x" + ile[wartosc] + " ";
         }
     }
-    return string.Join(", ", ile.OrderBy(p => p.Key).Select(p => $"{p.Key}x{p.Value}"));
+    return wynik;
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

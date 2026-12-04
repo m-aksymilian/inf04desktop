@@ -4,14 +4,14 @@
     <Header>
       <Title>IMG-02 image from a FILE by name, nothing when missing (24.01 &lt;numer&gt;-zdjecie.jpg)</Title>
       <Shortcut>img02</Shortcut>
-      <Description>image from a FILE by name, nothing when missing (24.01 &lt;numer&gt;-zdjecie.jpg) | needs: PictureBox pictureBoxObraz (06_images_look.cs)</Description>
+      <Description>image from a FILE by name, nothing when missing (24.01 &lt;numer&gt;-zdjecie.jpg) | needs: - (06_images_look.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[private Image WczytajObraz(string nazwaPliku)
 {
-    string sciezka = Path.Combine(Application.StartupPath, nazwaPliku);
+    string sciezka = Path.Combine(Application.StartupPath, "zdjecia", nazwaPliku);
     if (File.Exists(sciezka))
     {
         return Image.FromFile(sciezka);

@@ -11,9 +11,12 @@
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[public static string Odwroc(string tekst)
 {
-    char[] znaki = tekst.ToCharArray();
-    Array.Reverse(znaki);
-    return new string(znaki);
+    string wynik = "";
+    for (int i = tekst.Length - 1; i >= 0; i--)
+    {
+        wynik += tekst[i];
+    }
+    return wynik;
 }
 
 public static bool CzyPalindrom(string tekst)

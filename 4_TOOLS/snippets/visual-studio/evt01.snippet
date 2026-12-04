@@ -4,12 +4,13 @@
     <Header>
       <Title>EVT-01 Load: run once when the window opens (read a file, fill controls)</Title>
       <Shortcut>evt01</Shortcut>
-      <Description>Load: run once when the window opens (read a file, fill controls) | needs: Form event Load (02_events.cs)</Description>
+      <Description>Load: run once when the window opens (read a file, fill controls) | needs: Label labelStart (02_events.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void Form1_Load(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Label labelStart
+private void Form1_Load(object sender, EventArgs e)
 {
     // double-click on an empty part of the form in the designer creates this handler
     labelStart.Text = "Okno otwarte o " + DateTime.Now.ToString("HH:mm:ss");

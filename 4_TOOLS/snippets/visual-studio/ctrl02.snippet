@@ -2,16 +2,17 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>CTRL-02 Label: several lines of text (Environment.NewLine / $"...")</Title>
+      <Title>CTRL-02 Label: several lines of text (Environment.NewLine)</Title>
       <Shortcut>ctrl02</Shortcut>
-      <Description>Label: several lines of text (Environment.NewLine / $"...") | needs: Label labelOpis (01_controls.cs)</Description>
+      <Description>Label: several lines of text (Environment.NewLine) | needs: Label labelOpis (01_controls.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void PokazOpis(string imie, int wiek)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Label labelOpis
+private void PokazOpis(string imie, int wiek)
 {
-    labelOpis.Text = $"Imię: {imie}" + Environment.NewLine + $"Wiek: {wiek} lat";
+    labelOpis.Text = "Imię: " + imie + Environment.NewLine + "Wiek: " + wiek + " lat";
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

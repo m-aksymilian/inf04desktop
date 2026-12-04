@@ -18,7 +18,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$szablon = Join-Path $repo '3_EXAM_TEMPLATE'
+$szablon = Join-Path $repo '0_EXAM_TEMPLATE'
 $baza = Join-Path $Cel $Numer
 
 # .NET version installed on THIS computer (the template says net9.0; the exam PC may have 8.0)

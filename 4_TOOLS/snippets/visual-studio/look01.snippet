@@ -4,12 +4,13 @@
     <Header>
       <Title>LOOK-01 named colours: window, button (UseVisualStyleBackColor = false!), text</Title>
       <Shortcut>look01</Shortcut>
-      <Description>named colours: window, button (UseVisualStyleBackColor = false!), text | needs: - (06_images_look.cs)</Description>
+      <Description>named colours: window, button (UseVisualStyleBackColor = false!), text | needs: Button buttonKolor, Label labelKolor (06_images_look.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void UstawKolory()
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Button buttonKolor, Label labelKolor
+private void UstawKolory()
 {
     BackColor = Color.LightSteelBlue;           // window = Form1.BackColor
     buttonKolor.BackColor = Color.SteelBlue;    // without the next line some styles ignore BackColor

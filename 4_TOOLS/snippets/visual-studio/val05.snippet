@@ -2,17 +2,18 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>VAL-05 decimal number with comma or dot (12,5 and 12.5)</Title>
+      <Title>VAL-05 decimal number with comma or dot (12,5 and 12.5); not a number -&gt; 0</Title>
       <Shortcut>val05</Shortcut>
-      <Description>decimal number with comma or dot (12,5 and 12.5) | needs: - (03_messages_validation.cs)</Description>
+      <Description>decimal number with comma or dot (12,5 and 12.5); not a number -&gt; 0 | needs: - (03_messages_validation.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private bool PobierzUlamek(string tekst, out double wartosc)
+      <Code Language="csharp" Delimiter="~"><![CDATA[private double PobierzUlamek(string tekst)
 {
-    return double.TryParse(tekst.Replace('.', ','), System.Globalization.NumberStyles.Float,
-        new System.Globalization.CultureInfo("pl-PL"), out wartosc);
+    double liczba = 0;
+    double.TryParse(tekst.Trim().Replace('.', ','), out liczba);
+    return liczba;
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

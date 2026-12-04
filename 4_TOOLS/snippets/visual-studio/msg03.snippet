@@ -4,20 +4,22 @@
     <Header>
       <Title>MSG-03 question Yes / No and react to the answer</Title>
       <Shortcut>msg03</Shortcut>
-      <Description>question Yes / No and react to the answer | needs: - (03_messages_validation.cs)</Description>
+      <Description>question Yes / No and react to the answer | needs: Label labelWynik (03_messages_validation.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonUsun_Click(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Label labelWynik
+private void buttonUsun_Click(object sender, EventArgs e)
 {
-    if (MessageBox.Show("Na pewno usunąć?", "Potwierdzenie", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+    DialogResult odpowiedz = MessageBox.Show("Na pewno usunąć?", "Potwierdzenie", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+    if (odpowiedz == DialogResult.Yes)
     {
-        labelWynikMsg.Text = "usunięto";
+        labelWynik.Text = "usunięto";
     }
     else
     {
-        labelWynikMsg.Text = "anulowano";
+        labelWynik.Text = "anulowano";
     }
 }~end~]]></Code>
     </Snippet>

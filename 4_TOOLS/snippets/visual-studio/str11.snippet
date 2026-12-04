@@ -2,20 +2,16 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>STR-11 number formatting: 2 decimals, price, thousands, leading zeros</Title>
+      <Title>STR-11 number with 2 decimals (price)</Title>
       <Shortcut>str11</Shortcut>
-      <Description>number formatting: 2 decimals, price, thousands, leading zeros | needs: - (04_strings_random.cs)</Description>
+      <Description>number with 2 decimals (price) | needs: - (04_strings_random.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[public static string Formaty(double kwota, int numer)
+      <Code Language="csharp" Delimiter="~"><![CDATA[public static string DwaMiejsca(double kwota)
 {
-    return kwota.ToString("F2") + " | "          // 1234,50  (Polish Windows uses a comma)
-         + kwota.ToString("N2") + " | "          // 1 234,50
-         + kwota.ToString("C") + " | "           // 1 234,50 zł
-         + numer.ToString("D3") + " | "          // 007
-         + $"{kwota:0.0} zł";                    // 1234,5 zł
+    return kwota.ToString("0.00") + " zł";   // 1234,50 zł (Polish Windows uses a comma)
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

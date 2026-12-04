@@ -44,7 +44,7 @@ static class Program
     // ------------------------------------------------------------------ blocks
     static void TestBlocks()
     {
-        string folder = Path.Combine(Root, "2_BUILDING_BLOCKS");
+        string folder = Path.Combine(Root, "3_COMPONENTS");
         var naglowek = new System.Text.RegularExpressions.Regex(@"^\s*//@ ([A-Z]+-\d{2}) \| ([^|]+?) \| (.+)$");
         List<string> ids = new List<string>();
         foreach (string plik in Directory.GetFiles(folder, "0*.cs").OrderBy(p => p))
@@ -375,7 +375,7 @@ static class Program
         var dialogi = Dialogs(() => Click(Get<Button>(f, "buttonZapisz")));
         Check(dialogi.Count == 1 && dialogi[0].Text == "", $"a save dialog (not a MessageBox) appeared: '{(dialogi.Count > 0 ? dialogi[0].Title : "")}'");
         // the dialog is cancelled by the test, so check in the code that OK writes the cipher text
-        string zrodlo = File.ReadAllText(Path.Combine(Root, "1_READY_APPS", "06_szyfrowanie_2025_06", "Szyfrowanie", "Form1.cs"));
+        string zrodlo = File.ReadAllText(Path.Combine(Root, "1_EXAM_TASKS", "string_caesar_cipher_tests__2025-06_task2", "Szyfrowanie", "Form1.cs"));
         Check(zrodlo.Contains("ShowDialog() == DialogResult.OK") && zrodlo.Contains("File.WriteAllText(oknoZapisu.FileName, zaszyfrowanyTekst)"),
             "OK in the dialog writes the cipher text to the chosen file");
         f.Close();

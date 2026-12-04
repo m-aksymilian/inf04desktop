@@ -2,25 +2,20 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>COLL-01 class with properties for one record (2 strings + 3 ints, 24.06)</Title>
+      <Title>COLL-01 class for one record: 2 strings + 3 ints (24.06 Album)</Title>
       <Shortcut>coll01</Shortcut>
-      <Description>class with properties for one record (2 strings + 3 ints, 24.06) | needs: - (07_collections_classes.cs)</Description>
+      <Description>class for one record: 2 strings + 3 ints (24.06 Album) | needs: - (07_collections_classes.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[public class Album
 {
-    public string Wykonawca { get; set; }
-    public string Tytul { get; set; }
-    public int LiczbaUtworow { get; set; }
-    public int Rok { get; set; }
-    public int LiczbaPobran { get; set; }     // int = 32-bit (max 2 147 483 647); long for bigger numbers
-
-    public override string ToString()          // what a ListBox / ComboBox shows for this object
-    {
-        return Wykonawca + " - " + Tytul;
-    }
+    public string Wykonawca;
+    public string Tytul;
+    public int LiczbaUtworow;
+    public int Rok;
+    public int LiczbaPobran;     // int = 32-bit (max 2 147 483 647); long for bigger numbers
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

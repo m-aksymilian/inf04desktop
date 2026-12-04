@@ -11,17 +11,17 @@
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[public static string Szyfruj(string tekst, int klucz)
 {
-    int przesuniecie = ((klucz % 26) + 26) % 26;   // -3 -> 23, 29 -> 3
+    int przesuniecie = klucz % 26;   // -3 -> -3 -> 23, 29 -> 3
+    if (przesuniecie < 0)
+    {
+        przesuniecie += 26;
+    }
     string wynik = "";
     foreach (char znak in tekst)
     {
         if (znak >= 'a' && znak <= 'z')
         {
             wynik += (char)('a' + (znak - 'a' + przesuniecie) % 26);
-        }
-        else if (znak >= 'A' && znak <= 'Z')
-        {
-            wynik += (char)('A' + (znak - 'A' + przesuniecie) % 26);   // delete if only a-z is required
         }
         else
         {

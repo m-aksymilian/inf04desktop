@@ -10,16 +10,27 @@
     </Header>
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[/**********************************************
- nazwa funkcji: Szyfruj
- opis funkcji: szyfruje tekst szyfrem Cezara, przesuwając każdą małą literę o klucz pozycji
- parametry: tekst - tekst jawny do zaszyfrowania
-            klucz - liczba całkowita, przesunięcie w alfabecie (może być ujemna)
- zwracany typ i opis: string - tekst zaszyfrowany
+ nazwa funkcji: NWD
+ opis funkcji: zwraca największy wspólny dzielnik dwóch liczb (algorytm Euklidesa)
+ parametry: a - pierwsza liczba całkowita dodatnia
+            b - druga liczba całkowita dodatnia
+ zwracany typ i opis: int - największy wspólny dzielnik a i b
  autor: 00000000000
 ***********************************************/
-private string SzyfrujDoc(string tekst, int klucz)
+private int NWD(int a, int b)
 {
-    return Demo04Strings.Szyfruj(tekst, klucz);
+    while (a != b)
+    {
+        if (a > b)
+        {
+            a = a - b;
+        }
+        else
+        {
+            b = b - a;
+        }
+    }
+    return a;
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

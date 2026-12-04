@@ -2,9 +2,9 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>STR-05 capitalize first letter, every word, trim extra spaces</Title>
+      <Title>STR-05 capitalize first letter, every word</Title>
       <Shortcut>str05</Shortcut>
-      <Description>capitalize first letter, every word, trim extra spaces | needs: - (04_strings_random.cs)</Description>
+      <Description>capitalize first letter, every word | needs: - (04_strings_random.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
@@ -21,12 +21,16 @@
 
 public static string KazdeSlowoWielka(string tekst)
 {
-    string[] slowa = tekst.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-    for (int i = 0; i < slowa.Length; i++)
+    string[] slowa = tekst.Split(' ');
+    string wynik = "";
+    foreach (string slowo in slowa)
     {
-        slowa[i] = WielkaPierwsza(slowa[i]);
+        if (slowo != "")
+        {
+            wynik += WielkaPierwsza(slowo) + " ";
+        }
     }
-    return string.Join(" ", slowa);
+    return wynik.Trim();
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

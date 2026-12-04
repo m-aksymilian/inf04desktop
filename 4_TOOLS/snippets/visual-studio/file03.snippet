@@ -4,12 +4,13 @@
     <Header>
       <Title>FILE-03 SaveFileDialog: choose a file and write text (25.06 "Zapisz szyfr w pliku")</Title>
       <Shortcut>file03</Shortcut>
-      <Description>SaveFileDialog: choose a file and write text (25.06 "Zapisz szyfr w pliku") | needs: - (05_files.cs)</Description>
+      <Description>SaveFileDialog: choose a file and write text (25.06 "Zapisz szyfr w pliku") | needs: TextBox textBoxTrescPliku (05_files.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonZapiszPlik_Click(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): TextBox textBoxTrescPliku
+private void buttonZapiszPlik_Click(object sender, EventArgs e)
 {
     SaveFileDialog oknoZapisu = new SaveFileDialog();
     oknoZapisu.Filter = "Pliki tekstowe (*.txt)|*.txt|Wszystkie pliki (*.*)|*.*";
@@ -19,7 +20,6 @@
         File.WriteAllText(oknoZapisu.FileName, textBoxTrescPliku.Text);
         MessageBox.Show("Zapisano: " + oknoZapisu.FileName);
     }
-    // Toolbox alternative: drag a SaveFileDialog onto the form (saveFileDialog1) and use it the same way
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

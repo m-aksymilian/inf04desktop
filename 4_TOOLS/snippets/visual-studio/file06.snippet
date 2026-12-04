@@ -14,7 +14,7 @@
     string sciezka = Path.Combine(Application.StartupPath, nazwaPliku);
     if (!File.Exists(sciezka))
     {
-        MessageBox.Show("Brak pliku: " + sciezka + "\nUstaw Copy to Output Directory = Copy if newer");
+        MessageBox.Show("Brak pliku: " + sciezka);
     }
     return sciezka;
 }~end~]]></Code>

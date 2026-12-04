@@ -2,9 +2,9 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>TEST-01 MSTest class: one [TestMethod] per case, Arrange-Act-Assert, descriptive names</Title>
+      <Title>TEST-01 MSTest class: one [TestMethod] per case, descriptive names (the 5 cases of 25.06)</Title>
       <Shortcut>test01</Shortcut>
-      <Description>MSTest class: one [TestMethod] per case, Arrange-Act-Assert, descriptive names | needs: MSTest project (08_unit_tests.cs)</Description>
+      <Description>MSTest class: one [TestMethod] per case, descriptive names (the 5 cases of 25.06) | needs: MSTest project (08_unit_tests.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
@@ -13,41 +13,33 @@
 public class SzyfrTests
 {
     [TestMethod]
-    public void Szyfruj_KluczDodatni_PrzesuwaLitery()
+    public void Szyfruj_KluczDodatniMniejszyOdAlfabetu_PrzesuwaLitery()
     {
-        // Arrange
-        string tekst = "abc";
-        int klucz = 3;
-
-        // Act
-        string wynik = Demo04Strings.Szyfruj(tekst, klucz);
-
-        // Assert
-        Assert.AreEqual("def", wynik);
+        Assert.AreEqual("def", Program.Szyfruj("abc", 3));
     }
 
     [TestMethod]
-    public void Szyfruj_LiteryNaKoncuAlfabetu_ZawijaNaPoczatek()
+    public void Szyfruj_LiteryPozaAlfabetem_ZawijaNaPoczatek()
     {
-        Assert.AreEqual("abc", Demo04Strings.Szyfruj("xyz", 3));
+        Assert.AreEqual("abc", Program.Szyfruj("xyz", 3));
     }
 
     [TestMethod]
     public void Szyfruj_KluczUjemny_Odszyfrowuje()
     {
-        Assert.AreEqual("abc", Demo04Strings.Szyfruj("def", -3));
+        Assert.AreEqual("abc", Program.Szyfruj("def", -3));
     }
 
     [TestMethod]
-    public void Szyfruj_KluczWiekszyNiz26_DzialaJakModulo()
+    public void Szyfruj_KluczWiekszyNizDlugoscAlfabetu_DzialaJakModulo26()
     {
-        Assert.AreEqual("def", Demo04Strings.Szyfruj("abc", 29));
+        Assert.AreEqual("def", Program.Szyfruj("abc", 29));
     }
 
     [TestMethod]
     public void Szyfruj_SpacjaWTekscie_ZostajeBezZmian()
     {
-        Assert.AreEqual("cd ef", Demo04Strings.Szyfruj("ab cd", 2));
+        Assert.AreEqual("cd ef", Program.Szyfruj("ab cd", 2));
     }
 }~end~]]></Code>
     </Snippet>

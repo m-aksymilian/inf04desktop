@@ -2,19 +2,20 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>COLL-05 show a list in a ListBox (objects -&gt; ToString) and react to selection</Title>
+      <Title>COLL-05 show a list in a ListBox (one line of text per object) and react to selection</Title>
       <Shortcut>coll05</Shortcut>
-      <Description>show a list in a ListBox (objects -&gt; ToString) and react to selection | needs: ListBox listBoxOsoby (07_collections_classes.cs)</Description>
+      <Description>show a list in a ListBox (one line of text per object) and react to selection | needs: ListBox listBoxOsoby, Label labelWybrana + paste COLL-07 (07_collections_classes.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void WypelnijListe(List<Osoba> osoby)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): ListBox listBoxOsoby, Label labelWybrana
+private void WypelnijListe(List<Osoba> osoby)
 {
     listBoxOsoby.Items.Clear();
-    foreach (Osoba o in osoby)
+    foreach (Osoba osoba in osoby)
     {
-        listBoxOsoby.Items.Add(o.Imie + " " + o.Nazwisko);
+        listBoxOsoby.Items.Add(osoba.Imie + " " + osoba.Nazwisko);
     }
 }
 

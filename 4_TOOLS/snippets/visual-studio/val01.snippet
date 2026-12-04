@@ -2,21 +2,24 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>VAL-01 required fields: empty -&gt; message, stop (return)</Title>
+      <Title>VAL-01 required fields: empty -&gt; "Wprowadź dane", stop (return)</Title>
       <Shortcut>val01</Shortcut>
-      <Description>required fields: empty -&gt; message, stop (return) | needs: TextBox textBoxImieMsg, textBoxNazwiskoMsg (03_messages_validation.cs)</Description>
+      <Description>required fields: empty -&gt; "Wprowadź dane", stop (return) | needs: TextBox textBoxImie, TextBox textBoxNazwisko (03_messages_validation.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void buttonSprawdzPuste_Click(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): TextBox textBoxImie, TextBox textBoxNazwisko
+private void buttonSprawdzPuste_Click(object sender, EventArgs e)
 {
-    if (string.IsNullOrWhiteSpace(textBoxImieMsg.Text) || string.IsNullOrWhiteSpace(textBoxNazwiskoMsg.Text))
+    string imie = textBoxImie.Text.Trim();
+    string nazwisko = textBoxNazwisko.Text.Trim();
+    if (imie == "" || nazwisko == "")
     {
         MessageBox.Show("Wprowadź dane");
         return;
     }
-    MessageBox.Show("OK: " + textBoxImieMsg.Text + " " + textBoxNazwiskoMsg.Text);
+    MessageBox.Show(imie + " " + nazwisko);
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

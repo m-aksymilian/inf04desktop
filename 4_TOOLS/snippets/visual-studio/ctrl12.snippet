@@ -13,9 +13,9 @@
 {
     foreach (Control kontrolka in kontener.Controls)
     {
-        if (kontrolka is TextBox pole)
+        if (kontrolka is TextBox)
         {
-            pole.Clear();
+            kontrolka.Text = "";
         }
     }
 }~end~]]></Code>

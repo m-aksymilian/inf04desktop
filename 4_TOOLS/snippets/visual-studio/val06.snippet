@@ -2,18 +2,16 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>VAL-06 e-mail check: has @ and a dot after it</Title>
+      <Title>VAL-06 e-mail check: has @ and a dot</Title>
       <Shortcut>val06</Shortcut>
-      <Description>e-mail check: has @ and a dot after it | needs: - (03_messages_validation.cs)</Description>
+      <Description>e-mail check: has @ and a dot | needs: - (03_messages_validation.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[private bool PoprawnyEmail(string email)
 {
-    int malpa = email.IndexOf('@');
-    return malpa > 0 && email.LastIndexOf('.') > malpa + 1 && !email.EndsWith(".");
-    // regex: System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    return email.Contains("@") && email.Contains(".");
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

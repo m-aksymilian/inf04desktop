@@ -2,35 +2,46 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>STR-07 password generator: lower-case + optional upper / digit / special (23.01)</Title>
+      <Title>STR-07 password generator of 23.01: lower-case + one upper / digit / special if checked</Title>
       <Shortcut>str07</Shortcut>
-      <Description>password generator: lower-case + optional upper / digit / special (23.01) | needs: STR-06 (04_strings_random.cs)</Description>
+      <Description>password generator of 23.01: lower-case + one upper / digit / special if checked | needs: TextBox textBoxIleZnakow, CheckBox checkBoxMaleWielkie, CheckBox checkBoxCyfry, CheckBox checkBoxZnakiSpecjalne + paste STR-06 (04_strings_random.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[public static string GenerujHaslo(int dlugosc, bool wielkie, bool cyfry, bool specjalne)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): TextBox textBoxIleZnakow, CheckBox checkBoxMaleWielkie, CheckBox checkBoxCyfry, CheckBox checkBoxZnakiSpecjalne
+private string haslo = "";
+
+private void buttonGenerujHaslo_Click(object sender, EventArgs e)
 {
-    string male = "abcdefghijklmnopqrstuvwxyz";
-    char[] haslo = new char[dlugosc];
-    for (int i = 0; i < dlugosc; i++)
+    // zestawy znaków i hasło w zmiennych typu napisowego (klucz to sprawdza)
+    string maleLitery = "abcdefghijklmnopqrstuvwxyz";
+    string wielkieLitery = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    string cyfry = "0123456789";
+    string znakiSpecjalne = "!@#$%^&*()_+-=";
+
+    int dlugosc = 0;
+    int.TryParse(textBoxIleZnakow.Text.Trim(), out dlugosc);
+
+    // arkusz pozwala na stałe pozycje: najpierw wybrane znaki, potem małe litery
+    haslo = "";
+    if (checkBoxCyfry.Checked)
     {
-        haslo[i] = LosowyZnak(male);
+        haslo += LosowyZnak(cyfry);
     }
-    // fixed positions are allowed by the sheet; random free positions would also be fine
-    if (cyfry && dlugosc > 0)
+    if (checkBoxZnakiSpecjalne.Checked)
     {
-        haslo[0] = LosowyZnak("0123456789");
+        haslo += LosowyZnak(znakiSpecjalne);
     }
-    if (specjalne && dlugosc > 1)
+    if (checkBoxMaleWielkie.Checked)
     {
-        haslo[1] = LosowyZnak("!@#$%^&*()_+-=");
+        haslo += LosowyZnak(wielkieLitery);
     }
-    if (wielkie && dlugosc > 2)
+    while (haslo.Length < dlugosc)
     {
-        haslo[2] = LosowyZnak("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+        haslo += LosowyZnak(maleLitery);
     }
-    return new string(haslo);
+    MessageBox.Show(haslo);
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

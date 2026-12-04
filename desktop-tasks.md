@@ -2,19 +2,19 @@
 
 Every desktop task from the official INF.04 sheets (2021-06 … 2026-06), taken from the CKE sheets and grading keys.
 Exact strings to type are in **"quotes"**; keep the Polish characters. "Okno o nazwie …" = the window title (`this.Text`).
-Sheets: `5_ARKUSZE/`. Keys: `5_ARKUSZE/klucze/` (`_zo` = "zasady oceniania"). Materials (already unpacked): `5_ARKUSZE/materialy/`.
+Each task folder in `1_EXAM_TASKS/` holds its sheet (`exam_sheet_…`), grading key (`grading_key_…`, "zasady oceniania") and unpacked materials (`materialy/`).
 The 2025 sheets and keys come from the TEB Wrocław solutions repo (praktycznyegzamin.pl returns 404 for them).
 
 | # | Exam | Task | Sheet | Key | Ready app |
 |---|---|---|---|---|---|
-| 1 | INF.04-01-23.01-SG | Dodaj pracownika (groups, combo, checkboxes, password generator) | `inf_04_2023_01_01_SG_kolor.pdf` | `INF_04_2023_01_01_SG_zo_punktacja.xlsx` | `01_dodaj_pracownika_2023_01` |
-| 2 | INF.04-01-23.06-SG | Nadaj Przesyłkę (radio → image + price, postal-code validation) | `inf_04_2023_06_01_SG_kolor.pdf` | `INF_04_2023_06_01_SG_zo.xlsx` | `02_nadaj_przesylke_2023_06` |
-| 3 | INF.04-01-24.01-SG | Paszport (Leave event → images from file name, radio, message) | `inf_04_2024_01_01_SG_kolor.pdf` | `INF_04_2024_01_01_SG_zo.pdf` | `03_paszport_2024_01` |
-| 4 | INF.04-02-24.06-SG | MojeDźwięki (read records from file, prev/next with wrap, +1) | `inf_04_2024_06_02_SG_kolor.pdf` | `INF_04_2024_06_02_SG_zo.pdf` | `04_moje_dzwieki_2024_06` |
-| 5 | INF.04-01-25.06-SG | Wzornik kolorów RGB (3 TrackBars → colour, button copies it) | `inf_04_2025_06_01_SG.pdf` | `INF_04_2025_06_01_SG_zo.pdf` | `05_wzornik_rgb_2025_06` |
-| 6 | INF.04-02-25.06-SG | Szyfrowanie (Caesar, SaveFileDialog) + **unit tests** | `inf_04_2025_06_02_SG.pdf` | `INF_04_2025_06_02_SG_zo.pdf` | `06_szyfrowanie_2025_06` |
+| 1 | INF.04-01-23.01-SG | Dodaj pracownika (groups, combo, checkboxes, password generator) | `inf_04_2023_01_01_SG_kolor.pdf` | `INF_04_2023_01_01_SG_zo_punktacja.xlsx` | `form_employee_password__2023-01_task1` |
+| 2 | INF.04-01-23.06-SG | Nadaj Przesyłkę (radio → image + price, postal-code validation) | `inf_04_2023_06_01_SG_kolor.pdf` | `INF_04_2023_06_01_SG_zo.xlsx` | `form_parcel_postal_code__2023-06_task1` |
+| 3 | INF.04-01-24.01-SG | Paszport (Leave event → images from file name, radio, message) | `inf_04_2024_01_01_SG_kolor.pdf` | `INF_04_2024_01_01_SG_zo.pdf` | `form_passport_photo__2024-01_task1` |
+| 4 | INF.04-02-24.06-SG | MojeDźwięki (read records from file, prev/next with wrap, +1) | `inf_04_2024_06_02_SG_kolor.pdf` | `INF_04_2024_06_02_SG_zo.pdf` | `file_music_albums__2024-06_task2` |
+| 5 | INF.04-01-25.06-SG | Wzornik kolorów RGB (3 TrackBars → colour, button copies it) | `inf_04_2025_06_01_SG.pdf` | `INF_04_2025_06_01_SG_zo.pdf` | `slider_rgb_color__2025-06_task1` |
+| 6 | INF.04-02-25.06-SG | Szyfrowanie (Caesar, SaveFileDialog) + **unit tests** | `inf_04_2025_06_02_SG.pdf` | `INF_04_2025_06_02_SG_zo.pdf` | `string_caesar_cipher_tests__2025-06_task2` |
 
-The AG variants (`5_ARKUSZE/warianty/`) are adapted versions of tasks 1 and 5. The SD variants contain mobile/web parts, not desktop ones.
+The AG variants (`exam_sheet_…_AG.pdf` in the task folders) are adapted versions of tasks 1 and 5. The SD variants contain mobile/web parts, not desktop ones.
 
 ---
 

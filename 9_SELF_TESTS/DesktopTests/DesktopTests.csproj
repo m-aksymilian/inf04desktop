@@ -12,13 +12,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\1_READY_APPS\01_dodaj_pracownika_2023_01\DodajPracownika\DodajPracownika.csproj" />
-    <ProjectReference Include="..\..\1_READY_APPS\02_nadaj_przesylke_2023_06\NadajPrzesylke\NadajPrzesylke.csproj" />
-    <ProjectReference Include="..\..\1_READY_APPS\03_paszport_2024_01\Paszport\Paszport.csproj" />
-    <ProjectReference Include="..\..\1_READY_APPS\04_moje_dzwieki_2024_06\MojeDzwieki\MojeDzwieki.csproj" />
-    <ProjectReference Include="..\..\1_READY_APPS\05_wzornik_rgb_2025_06\WzornikRGB\WzornikRGB.csproj" />
-    <ProjectReference Include="..\..\1_READY_APPS\06_szyfrowanie_2025_06\Szyfrowanie\Szyfrowanie.csproj" />
-    <ProjectReference Include="..\..\2_BUILDING_BLOCKS\BlocksDemo\BlocksDemo.csproj" />
+    <ProjectReference Include="..\..\1_EXAM_TASKS\form_employee_password__2023-01_task1\DodajPracownika\DodajPracownika.csproj" />
+    <ProjectReference Include="..\..\1_EXAM_TASKS\form_parcel_postal_code__2023-06_task1\NadajPrzesylke\NadajPrzesylke.csproj" />
+    <ProjectReference Include="..\..\1_EXAM_TASKS\form_passport_photo__2024-01_task1\Paszport\Paszport.csproj" />
+    <ProjectReference Include="..\..\1_EXAM_TASKS\file_music_albums__2024-06_task2\MojeDzwieki\MojeDzwieki.csproj" />
+    <ProjectReference Include="..\..\1_EXAM_TASKS\slider_rgb_color__2025-06_task1\WzornikRGB\WzornikRGB.csproj" />
+    <ProjectReference Include="..\..\1_EXAM_TASKS\string_caesar_cipher_tests__2025-06_task2\Szyfrowanie\Szyfrowanie.csproj" />
+    <ProjectReference Include="..\..\3_COMPONENTS\BlocksDemo\BlocksDemo.csproj" />
   </ItemGroup>
 
 </Project>

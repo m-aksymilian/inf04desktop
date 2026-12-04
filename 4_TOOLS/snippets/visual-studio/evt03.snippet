@@ -4,12 +4,13 @@
     <Header>
       <Title>EVT-03 ONE handler for many controls (sender = the control that fired)</Title>
       <Shortcut>evt03</Shortcut>
-      <Description>ONE handler for many controls (sender = the control that fired) | needs: 3 Buttons / TrackBars / RadioButtons (02_events.cs)</Description>
+      <Description>ONE handler for many controls (sender = the control that fired) | needs: Label labelCyfry (02_events.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void przyciskCyfry_Click(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Label labelCyfry
+private void buttonCyfra_Click(object sender, EventArgs e)
 {
     Button klikniety = (Button)sender;
     labelCyfry.Text += klikniety.Text;

@@ -4,12 +4,13 @@
     <Header>
       <Title>LOOK-04 colour from 3 numbers / sliders (RGB 0-255) + text "r, g, b"</Title>
       <Shortcut>look04</Shortcut>
-      <Description>colour from 3 numbers / sliders (RGB 0-255) + text "r, g, b" | needs: TrackBars (CTRL-06) (06_images_look.cs)</Description>
+      <Description>colour from 3 numbers / sliders (RGB 0-255) + text "r, g, b" | needs: Panel panelKolor, Label labelRgb (06_images_look.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void PokazKolor(int r, int g, int b)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): Panel panelKolor, Label labelRgb
+private void PokazKolor(int r, int g, int b)
 {
     panelKolor.BackColor = Color.FromArgb(r, g, b);
     labelRgb.Text = r + ", " + g + ", " + b;

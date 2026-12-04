@@ -9,12 +9,20 @@
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private bool zablokowana = false;
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): PictureBox pictureBoxKosc
+private bool zablokowana = false;
 
 private void pictureBoxKosc_Click(object sender, EventArgs e)
 {
     zablokowana = !zablokowana;
-    pictureBoxKosc.BackColor = zablokowana ? Color.Gray : Color.Transparent;
+    if (zablokowana)
+    {
+        pictureBoxKosc.BackColor = Color.Gray;
+    }
+    else
+    {
+        pictureBoxKosc.BackColor = Color.Transparent;
+    }
     // Enter presses a button: form Properties -> AcceptButton = buttonOK (Esc: CancelButton)
 }~end~]]></Code>
     </Snippet>

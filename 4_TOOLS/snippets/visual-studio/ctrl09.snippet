@@ -4,12 +4,13 @@
     <Header>
       <Title>CTRL-09 enable / disable a field from a CheckBox (e.g. password disabled when "generate")</Title>
       <Shortcut>ctrl09</Shortcut>
-      <Description>enable / disable a field from a CheckBox (e.g. password disabled when "generate") | needs: CheckBox, TextBox (01_controls.cs)</Description>
+      <Description>enable / disable a field from a CheckBox (e.g. password disabled when "generate") | needs: CheckBox checkBoxGeneruj, TextBox textBoxHaslo (01_controls.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void checkBoxGeneruj_CheckedChanged(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): CheckBox checkBoxGeneruj, TextBox textBoxHaslo
+private void checkBoxGeneruj_CheckedChanged(object sender, EventArgs e)
 {
     textBoxHaslo.Enabled = !checkBoxGeneruj.Checked;
     // other useful flags: ReadOnly (visible but not editable), Visible (hide completely)

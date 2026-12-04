@@ -4,24 +4,28 @@
     <Header>
       <Title>CTRL-05 ComboBox: items, selected item / index, list-only</Title>
       <Shortcut>ctrl05</Shortcut>
-      <Description>ComboBox: items, selected item / index, list-only | needs: ComboBox comboBoxStanowisko (01_controls.cs)</Description>
+      <Description>ComboBox: items, selected item / index, list-only | needs: ComboBox comboBoxStanowisko, Label labelStanowisko (01_controls.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void UstawStanowiska()
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): ComboBox comboBoxStanowisko, Label labelStanowisko
+private void UstawStanowiska()
 {
     // designer: Items (Collection...) - one item per line; DropDownStyle = DropDownList (no typing)
     comboBoxStanowisko.Items.Clear();
-    comboBoxStanowisko.Items.AddRange(new object[] { "Kierownik", "Starszy programista", "Młodszy programista", "Tester" });
-    comboBoxStanowisko.SelectedIndex = 0;                 // -1 = nothing selected
+    comboBoxStanowisko.Items.Add("Kierownik");
+    comboBoxStanowisko.Items.Add("Starszy programista");
+    comboBoxStanowisko.Items.Add("Młodszy programista");
+    comboBoxStanowisko.Items.Add("Tester");
+    comboBoxStanowisko.SelectedIndex = 0;   // -1 = nothing selected
 }
 
 private void comboBoxStanowisko_SelectedIndexChanged(object sender, EventArgs e)
 {
-    string wybrane = comboBoxStanowisko.Text;             // or SelectedItem?.ToString()
+    string wybrane = comboBoxStanowisko.Text;
     int indeks = comboBoxStanowisko.SelectedIndex;
-    labelStanowisko.Text = $"{indeks}: {wybrane}";
+    labelStanowisko.Text = indeks + ": " + wybrane;
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

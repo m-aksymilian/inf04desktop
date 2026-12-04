@@ -4,12 +4,13 @@
     <Header>
       <Title>CTRL-11 DateTimePicker: chosen date / time as text</Title>
       <Shortcut>ctrl11</Shortcut>
-      <Description>DateTimePicker: chosen date / time as text | needs: DateTimePicker dateTimePickerData (01_controls.cs)</Description>
+      <Description>DateTimePicker: chosen date / time as text | needs: DateTimePicker dateTimePickerData, Label labelData (01_controls.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void dateTimePickerData_ValueChanged(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): DateTimePicker dateTimePickerData, Label labelData
+private void dateTimePickerData_ValueChanged(object sender, EventArgs e)
 {
     DateTime data = dateTimePickerData.Value;
     labelData.Text = data.ToString("dd.MM.yyyy") + " (" + data.ToString("dddd") + ")";

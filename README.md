@@ -1,29 +1,42 @@
-# INF.04 desktop toolbox (C# WinForms)
+# INF.04 desktop toolbox + playbook (C# WinForms)
 
-The desktop part of my INF.04 toolbox (siblings: `C--` for the console part, `inf04-react` for web). It is made for **finding a piece of code fast** while writing the exam task.
+The desktop part of my INF.04 toolbox (siblings: `C--` console, `inf04-mobile` Android, `inf04-react` web).
+**Every official INF.04 desktop task 2023–2025 is solved** (6 tasks), and there are **76 paste-ready components**. Everything builds and is clicked through by `9_SELF_TESTS`.
 
 ## What do you need? → go here
 
 | I need… | Open |
 |---|---|
-| **a task like one from a past exam**, fully solved | [1_READY_APPS](1_READY_APPS/README.md): 6 official desktop tasks 2023–2025, one line each |
-| **one piece of code** (ComboBox, Leave event, read a file, Caesar, MessageBox, colours…) | [2_BUILDING_BLOCKS](2_BUILDING_BLOCKS/README.md): 76 blocks; search by the **sheet's Polish wording** or Ctrl+F |
-| to **see a block working** before copying it | `2_BUILDING_BLOCKS/BlocksDemo` → run it, one window per block file |
-| to **start the exam** (folders + empty projects with my number) | [4_TOOLS](4_TOOLS/README.md) → `nowy-projekt.bat <numer>` |
+| **the steps for exam day** | [Exam day – steps](#exam-day--steps) below |
+| **the exact task from a past exam** | [1_EXAM_TASKS](1_EXAM_TASKS/README.md): one folder per task with the project, sheet, grading key, materials and README |
+| **code for one thing** (ComboBox, Leave event, read a file, Caesar, MessageBox, colours…) | [3_COMPONENTS](3_COMPONENTS/README.md): search by the **sheet's Polish wording** in its phrase table, or Ctrl+F |
+| to **see a component working** before copying it | `3_COMPONENTS/BlocksDemo` → run it, one window per component file |
+| to **start the exam** (folders + empty projects with my number) | [4_TOOLS](4_TOOLS/README.md) → `nowy-projekt.bat <numer>` (it copies [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md)) |
 | to **hand in** (zip without bin/obj, sources + exe outside) | [4_TOOLS](4_TOOLS/README.md) → `spakuj.bat <folder>` |
-| **unit tests** (MSTest, offline) | [06_szyfrowanie](1_READY_APPS/06_szyfrowanie_2025_06/README.md) + blocks TEST-01..04 |
-| the **documentation comment** (nagłówek funkcji/klasy) | block DOC-01 / DOC-02 in `2_BUILDING_BLOCKS/09_documentation.cs` |
-| the **exact requirements / grading key** of a past task | [desktop-tasks.md](desktop-tasks.md) (text), [5_ARKUSZE](5_ARKUSZE/README.md) (PDFs, keys, materials + passwords) |
+| **unit tests** (MSTest, offline) | [string_caesar_cipher_tests__2025-06_task2](1_EXAM_TASKS/string_caesar_cipher_tests__2025-06_task2/README.md) + components TEST-01..04 |
+| the **documentation comment** (nagłówek funkcji/klasy) | DOC-01 / DOC-02 in `3_COMPONENTS/09_documentation.cs` |
+| the **exact requirements / grading key** of a past task | the task's folder (`exam_sheet_…pdf`, `grading_key_…`), or all specs as text in [desktop-tasks.md](desktop-tasks.md) |
 
-**Folders** (numbered in the order you use them):
-- `1_READY_APPS`: solved tasks.
-- `2_BUILDING_BLOCKS`: pieces of code.
-- `3_EXAM_TEMPLATE`: empty projects; the tool copies them for you.
-- `4_TOOLS`: setup and packing scripts.
-- `5_ARKUSZE`: sheets and keys.
-- `9_SELF_TESTS`: the toolbox's own tests; ignore at the exam.
+| Folder | What's inside |
+|---|---|
+| [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md) | empty Desktop / Console / Tests projects; `nowy-projekt` copies them for you |
+| [1_EXAM_TASKS](1_EXAM_TASKS/README.md) | the 6 official tasks: project + sheet(s) + key + materials + README |
+| [3_COMPONENTS](3_COMPONENTS/README.md) | **the component library**: 76 pieces of code in 9 topic files, each with the control names it needs; `BlocksDemo` runs them |
+| [4_TOOLS](4_TOOLS/README.md) | start-the-exam and packing scripts, VS snippets |
+| [9_SELF_TESTS](9_SELF_TESTS/README.md) | the toolbox's own tests; ignore at the exam |
 
 `inf04-desktop.sln` opens every project in Visual Studio at once.
+
+## Past desktop tasks
+
+| Sheet | Task | Folder |
+|---|---|---|
+| 01-23.01-SG (+AG) | Dodaj pracownika: GroupBoxy, ComboBox, CheckBoxy → losowe hasło | [form_employee_password__2023-01_task1](1_EXAM_TASKS/form_employee_password__2023-01_task1/README.md) |
+| 01-23.06-SG | Nadaj Przesyłkę: radio → obraz z zasobów + cena, kod pocztowy | [form_parcel_postal_code__2023-06_task1](1_EXAM_TASKS/form_parcel_postal_code__2023-06_task1/README.md) |
+| 01-24.01-SG | Paszport: zdarzenie Leave → zdjęcie `<numer>-zdjecie.jpg`, komunikat | [form_passport_photo__2024-01_task1](1_EXAM_TASKS/form_passport_photo__2024-01_task1/README.md) |
+| 02-24.06-SG | MojeDźwięki: albumy z Data.txt, « », Pobierz +1 | [file_music_albums__2024-06_task2](1_EXAM_TASKS/file_music_albums__2024-06_task2/README.md) |
+| 01-25.06-SG (+AG) | Wzornik RGB: 3 suwaki → kolor, przycisk kopiuje kolor | [slider_rgb_color__2025-06_task1](1_EXAM_TASKS/slider_rgb_color__2025-06_task1/README.md) |
+| 02-25.06-SG | Szyfrowanie: szyfr Cezara, zapis do pliku + konsola + testy MSTest | [string_caesar_cipher_tests__2025-06_task2](1_EXAM_TASKS/string_caesar_cipher_tests__2025-06_task2/README.md) |
 
 ---
 
@@ -42,7 +55,7 @@ The desktop part of my INF.04 toolbox (siblings: `C--` for the console part, `in
 5. **Events:**
    - double-click a button to get its Click handler;
    - other events: Properties → ⚡ (Load, Leave, ValueChanged, Paint).
-   - Paste the handler code from the closest ready app or block.
+   - Paste the handler code from the closest exam task or component.
 6. **Materials:**
    - images "w zasobach" → IMG-01;
    - files read at runtime → add to the project + **Copy to Output Directory = Copy if newer** (FILE-06).

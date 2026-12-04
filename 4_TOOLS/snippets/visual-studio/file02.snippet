@@ -19,7 +19,7 @@
         {
             continue;
         }
-        osoby.Add(new Osoba { Imie = czesci[0], Nazwisko = czesci[1], Wiek = int.Parse(czesci[2]) });
+        osoby.Add(new Osoba(czesci[0], czesci[1], int.Parse(czesci[2])));
     }
     return osoby;
 }~end~]]></Code>

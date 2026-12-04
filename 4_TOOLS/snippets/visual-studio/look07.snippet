@@ -11,7 +11,14 @@
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[private void Wyszarz(Control kontrolka, bool wyszarzony)
 {
-    kontrolka.BackColor = wyszarzony ? Color.LightGray : SystemColors.Control;
+    if (wyszarzony)
+    {
+        kontrolka.BackColor = Color.LightGray;
+    }
+    else
+    {
+        kontrolka.BackColor = SystemColors.Control;
+    }
     kontrolka.Enabled = !wyszarzony;
     // hide completely: kontrolka.Visible = false;
 }~end~]]></Code>

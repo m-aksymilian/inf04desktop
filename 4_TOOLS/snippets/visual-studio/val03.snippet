@@ -2,9 +2,9 @@
 <CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
   <CodeSnippet Format="1.0.0">
     <Header>
-      <Title>VAL-03 only digits: loop version (key-friendly) and LINQ version</Title>
+      <Title>VAL-03 only digits: true when every character is 0..9</Title>
       <Shortcut>val03</Shortcut>
-      <Description>only digits: loop version (key-friendly) and LINQ version | needs: - (03_messages_validation.cs)</Description>
+      <Description>only digits: true when every character is 0..9 | needs: - (03_messages_validation.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
@@ -13,31 +13,12 @@
 {
     foreach (char znak in tekst)
     {
-        if (znak < '0' || znak > '9')     // or: !char.IsDigit(znak)
+        if (!char.IsDigit(znak))
         {
             return false;
         }
     }
     return true;
-    // one line: return tekst.Length > 0 && tekst.All(char.IsDigit);
-}
-
-// postal-code check of 23.06, using VAL-02 + VAL-03 (order of messages = order of the sheet)
-private void buttonSprawdzKod_Click(object sender, EventArgs e)
-{
-    string kod = textBoxKodPocztowy.Text;
-    if (!MaDlugosc(kod, 5))
-    {
-        MessageBox.Show("Nieprawidłowa liczba cyfr w kodzie pocztowym");
-    }
-    else if (!SameCyfry(kod))
-    {
-        MessageBox.Show("Kod pocztowy powinien się składać z samych cyfr");
-    }
-    else
-    {
-        MessageBox.Show("Dane przesyłki zostały wprowadzone");
-    }
 }~end~]]></Code>
     </Snippet>
   </CodeSnippet>

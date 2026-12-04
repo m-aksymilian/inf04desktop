@@ -11,24 +11,48 @@
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[private string SilaHasla(string haslo)
 {
+    bool maWielka = false;
+    bool maMala = false;
+    bool maCyfre = false;
+    bool maSpecjalny = false;
+    foreach (char znak in haslo)
+    {
+        if (char.IsUpper(znak))
+        {
+            maWielka = true;
+        }
+        else if (char.IsLower(znak))
+        {
+            maMala = true;
+        }
+        else if (char.IsDigit(znak))
+        {
+            maCyfre = true;
+        }
+        else
+        {
+            maSpecjalny = true;
+        }
+    }
+
     int punkty = 0;
     if (haslo.Length >= 8)
     {
         punkty++;
     }
-    if (haslo.Any(char.IsUpper))
+    if (maWielka)
     {
         punkty++;
     }
-    if (haslo.Any(char.IsLower))
+    if (maMala)
     {
         punkty++;
     }
-    if (haslo.Any(char.IsDigit))
+    if (maCyfre)
     {
         punkty++;
     }
-    if (haslo.Any(znak => !char.IsLetterOrDigit(znak)))
+    if (maSpecjalny)
     {
         punkty++;
     }

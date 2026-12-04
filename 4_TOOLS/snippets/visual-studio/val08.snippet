@@ -4,14 +4,14 @@
     <Header>
       <Title>VAL-08 PESEL: 11 digits + checksum (weights 1 3 7 9)</Title>
       <Shortcut>val08</Shortcut>
-      <Description>PESEL: 11 digits + checksum (weights 1 3 7 9) | needs: - (03_messages_validation.cs)</Description>
+      <Description>PESEL: 11 digits + checksum (weights 1 3 7 9) | needs: + paste VAL-03 (03_messages_validation.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
       <Code Language="csharp" Delimiter="~"><![CDATA[private bool PoprawnyPesel(string pesel)
 {
-    if (pesel.Length != 11 || !pesel.All(char.IsDigit))
+    if (pesel.Length != 11 || !SameCyfry(pesel))
     {
         return false;
     }

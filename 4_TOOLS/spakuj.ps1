@@ -49,7 +49,7 @@ if ($zipOk) {
 
 # 2) modified source files OUT of the zip (files identical to the clean template are skipped)
 $szablonHashe = @{}
-Get-ChildItem (Join-Path $repo '3_EXAM_TEMPLATE') -Recurse -File -Include *.cs | ForEach-Object { $szablonHashe[(Get-FileHash $_.FullName).Hash] = $true }
+Get-ChildItem (Join-Path $repo '0_EXAM_TEMPLATE') -Recurse -File -Include *.cs | ForEach-Object { $szablonHashe[(Get-FileHash $_.FullName).Hash] = $true }
 foreach ($p in $projekty) {
     $zrodla = Get-ChildItem $p.FullName -Recurse -File -Include *.cs, *.resx |
         Where-Object { $_.FullName -notmatch '\\(bin|obj|Properties)\\' }

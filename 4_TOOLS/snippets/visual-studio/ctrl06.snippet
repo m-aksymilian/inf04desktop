@@ -9,7 +9,8 @@
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void trackBarWartosc_ValueChanged(object sender, EventArgs e)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): TrackBar trackBarWartosc, Label labelWartosc
+private void trackBarWartosc_ValueChanged(object sender, EventArgs e)
 {
     // designer: Minimum = 0, Maximum = 255, Value = 255, TickFrequency = 15
     labelWartosc.Text = trackBarWartosc.Value.ToString();

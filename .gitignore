@@ -3,3 +3,4 @@ obj/
 .vs/
 TestResults/
 *.user
+9_SELF_TESTS/BlockCheck/

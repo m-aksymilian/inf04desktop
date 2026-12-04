@@ -4,12 +4,13 @@
     <Header>
       <Title>CTRL-10 multi-line TextBox: append lines, read-only log</Title>
       <Shortcut>ctrl10</Shortcut>
-      <Description>multi-line TextBox: append lines, read-only log | needs: TextBox textBoxLog (Multiline, ScrollBars) (01_controls.cs)</Description>
+      <Description>multi-line TextBox: append lines, read-only log | needs: TextBox textBoxLog (01_controls.cs)</Description>
       <Author>INF.04 toolbox</Author>
       <SnippetTypes><SnippetType>Expansion</SnippetType></SnippetTypes>
     </Header>
     <Snippet>
-      <Code Language="csharp" Delimiter="~"><![CDATA[private void DopiszDoLogu(string tekst)
+      <Code Language="csharp" Delimiter="~"><![CDATA[// potrzebne kontrolki (Name): TextBox textBoxLog
+private void DopiszDoLogu(string tekst)
 {
     // designer: Multiline = true, ScrollBars = Vertical, WordWrap = true, ReadOnly = true
     textBoxLog.AppendText(DateTime.Now.ToString("HH:mm:ss") + "  " + tekst + Environment.NewLine);

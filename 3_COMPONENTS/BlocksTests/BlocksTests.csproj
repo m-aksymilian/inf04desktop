@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Runs the TEST-xx blocks of ../08_unit_tests.cs against the block methods. Run: dotnet test -->
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- versions shipped offline with Visual Studio 2022 (C:\Program Files (x86)\Microsoft SDKs\NuGetPackages) -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0-preview-24080-01" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\08_unit_tests.cs" Link="08_unit_tests.cs" />
+    <ProjectReference Include="..\BlocksDemo\BlocksDemo.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <!-- the blocks call Program.Szyfruj like the exam; here Program = the block methods -->
+    <Using Include="BlocksDemo.Demo04Strings" Alias="Program" />
+  </ItemGroup>
+
+</Project>
